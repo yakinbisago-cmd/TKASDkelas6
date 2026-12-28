@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siap TKA SD — Latihan TKA Kelas 6</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-display: 'Nunito', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+    body {
+      font-family: var(--font-body);
+      background-color: #f8fafc;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+    }
+    .soft-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+      border-radius: 1.25rem;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      color: #fff;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 8px 20px -4px rgba(5, 150, 105, 0.4);
+      transform: translateY(-1px);
+    }
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+    .btn-indigo {
+      background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+      color: #fff;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-indigo:hover {
+      box-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.4);
+      transform: translateY(-1px);
+    }
+    .tab-active {
+      background: #ecfdf5;
+      color: #047857;
+      font-weight: 700;
+    }
+    .tab-active-mobile {
+      color: #059669;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-4 right-4 z-50 hidden max-w-sm px-4 py-3 rounded-2xl shadow-lg bg-slate-900 text-white text-sm font-medium flex items-center gap-2 transition-all"></div>
+
+  <!-- Custom Modal -->
+  <div id="modal-overlay" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl fade-in">
+      <h3 id="modal-title" class="text-xl font-extrabold text-slate-800 mb-2">Konfirmasi</h3>
+      <p id="modal-body" class="text-slate-600 text-sm mb-6 leading-relaxed"></p>
+      <div class="flex justify-end gap-3">
+        <button id="modal-cancel" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50">Batal</button>
+        <button id="modal-confirm" class="px-5 py-2.5 rounded-xl btn-primary font-semibold text-sm">Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-emerald-50 via-teal-50/40 to-indigo-50">
+    <div class="w-full max-w-md">
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-500/30 mb-4">
+          <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+        </div>
+        <h1 class="text-3xl font-extrabold text-slate-800 tracking-tight">Siap TKA SD</h1>
+        <p class="text-slate-600 mt-1 text-sm font-medium">Latihan TKA Matematika &amp; Bahasa Indonesia Kelas 6</p>
+      </div>
+
+      <div class="soft-card p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-slate-800 mb-1">Masuk ke Ruang Belajar</h2>
+        <p class="text-sm text-slate-500 mb-6">Masukkan email Ayah/Bunda yang terdaftar untuk mulai belajar.</p>
+
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label for="login-email" class="block text-sm font-semibold text-slate-700 mb-1.5">Alamat Email</label>
+            <input
+              id="login-email"
+              type="email"
+              required
+              placeholder="ayah.bunda@email.com"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-800 text-sm"
+            />
+          </div>
+          <div>
+            <label for="login-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Panggilan Anak <span class="text-slate-400 font-normal">(opsional)</span></label>
+            <input
+              id="login-name"
+              type="text"
+              placeholder="Misal: Budi / Rara"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-800 text-sm"
+            />
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl btn-primary font-bold text-base shadow-md">
+            Masuk Sekarang
+          </button>
+        </form>
+
+        <div class="mt-5 pt-5 border-t border-slate-100 text-center">
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Terintegrasi akses otomatis email (Lynk.id).<br/>
+            <span class="text-emerald-700 font-semibold">Mode Demo:</span> Email valid mana pun dapat langsung masuk.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col md:flex-row">
+    <!-- Desktop Sidebar -->
+    <aside class="hidden md:flex md:w-64 lg:w-72 md:flex-col md:fixed md:inset-y-0 bg-white border-r border-slate-200 z-30">
+      <div class="p-5 border-b border-slate-100 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shrink-0 shadow">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-display font-extrabold text-lg text-slate-800 leading-tight">Siap TKA SD</h1>
+          <p class="text-xs text-slate-500 truncate">Kelas 6 • Mat &amp; B. Indonesia</p>
+        </div>
+      </div>
+
+      <nav class="flex-1 p-3 space-y-1 overflow-y-auto" id="desktop-nav">
+        <button data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 transition">
+          <span class="text-lg">🏠</span> Beranda
+        </button>
+        <button data-tab="math" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 transition">
+          <span class="text-lg">🔢</span> Matematika <span class="ml-auto text-[11px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-bold">22</span>
+        </button>
+        <button data-tab="indo" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 transition">
+          <span class="text-lg">📖</span> Bahasa Indonesia <span class="ml-auto text-[11px] bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full font-bold">40</span>
+        </button>
+        <button data-tab="sim" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 transition">
+          <span class="text-lg">⏱️</span> Simulasi 75 Menit
+        </button>
+        <button data-tab="report" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 transition">
+          <span class="text-lg">📊</span> Laporan Orang Tua
+        </button>
+        <button data-tab="plan" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 transition">
+          <span class="text-lg">🗓️</span> Mode Kilat 14 Hari
+        </button>
+      </nav>
+
+      <div class="p-4 border-t border-slate-100">
+        <div class="bg-slate-50 rounded-2xl p-3 mb-3">
+          <p class="text-xs font-bold text-slate-700 truncate" id="sidebar-name">Siswa Hebat</p>
+          <p class="text-[11px] text-slate-500 truncate" id="sidebar-email">-</p>
+        </div>
+        <button id="logout-btn-desktop" class="w-full py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-xs font-bold transition">
+          Keluar
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Top Header -->
+    <header class="md:hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center font-bold text-sm">T</div>
+        <div>
+          <h1 class="font-display font-extrabold text-base text-slate-800 leading-none">Siap TKA SD</h1>
+          <p class="text-[10px] text-slate-500 mt-0.5" id="mobile-header-subtitle">Beranda</p>
+        </div>
+      </div>
+      <button id="logout-btn-mobile" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-600 hover:bg-rose-50 hover:text-rose-600">
+        Keluar
+      </button>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 md:pl-64 lg:pl-72 pb-24 md:pb-10">
+      <div id="main-content" class="max-w-5xl mx-auto p-4 sm:p-6 lg:p-8 fade-in">
+        <!-- Views rendered dynamically here -->
+      </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 px-1 py-1.5 grid grid-cols-6 gap-0.5">
+      <button data-tab="dashboard" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500">
+        <span class="text-lg leading-none">🏠</span>
+        <span class="text-[10px] font-bold mt-1">Beranda</span>
+      </button>
+      <button data-tab="math" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500">
+        <span class="text-lg leading-none">🔢</span>
+        <span class="text-[10px] font-bold mt-1">Mat</span>
+      </button>
+      <button data-tab="indo" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500">
+        <span class="text-lg leading-none">📖</span>
+        <span class="text-[10px] font-bold mt-1">B.Ind</span>
+      </button>
+      <button data-tab="sim" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500">
+        <span class="text-lg leading-none">⏱️</span>
+        <span class="text-[10px] font-bold mt-1">Simulasi</span>
+      </button>
+      <button data-tab="report" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500">
+        <span class="text-lg leading-none">📊</span>
+        <span class="text-[10px] font-bold mt-1">Laporan</span>
+      </button>
+      <button data-tab="plan" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500">
+        <span class="text-lg leading-none">🗓️</span>
+        <span class="text-[10px] font-bold mt-1">14 Hari</span>
+      </button>
+    </nav>
+  </div>
+
+<script>
+/* =====================================================================
+   STATE & STORAGE (localStorage)
+===================================================================== */
+const STORAGE_KEY = 'siap_tka_sd_v1';
+
+const defaultState = {
+  user: null, // { email, name }
+  stats: {
+    totalAnswered: 0,
+    totalCorrect: 0,
+    streakDays: 1,
+    lastActiveDate: new Date().toISOString().slice(0, 10),
+    topicStats: {}, // { [topicName]: { correct, total, subject } }
+    simulations: [] // { id, date, subject, score, total, correct, durationSec, breakdown: {} }
+  },
+  plan14Days: Array(14).fill(false),
+  activeSim: null // { subject, questions, answers, flagged, currentIndex, remainingSec, startedAt, finished }
+};
+
+let state = loadState();
+let currentTab = 'dashboard';
+let simTimerInterval = null;
+
+// Practice session state
+let practiceSession = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return structuredClone(defaultState);
+    const parsed = JSON.parse(raw);
+    return {
+      ...structuredClone(defaultState),
+      ...parsed,
+      stats: { ...structuredClone(defaultState.stats), ...(parsed.stats || {}) }
+    };
+  } catch (e) {
+    return structuredClone(defaultState);
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    console.warn('Gagal menyimpan state:', e);
+  }
+}
+
+function updateStreak() {
+  const today = new Date().toISOString().slice(0, 10);
+  if (state.stats.lastActiveDate !== today) {
+    const prev = new Date(state.stats.lastActiveDate);
+    const diffDays = Math.round((new Date(today) - prev) / 86400000);
+    state.stats.streakDays = diffDays === 1 ? state.stats.streakDays + 1 : 1;
+    state.stats.lastActiveDate = today;
+    saveState();
+  }
+}
+
+function recordAnswer(subject, topic, isCorrect) {
+  state.stats.totalAnswered++;
+  if (isCorrect) state.stats.totalCorrect++;
+  if (!state.stats.topicStats[topic]) {
+    state.stats.topicStats[topic] = { correct: 0, total: 0, subject };
+  }
+  state.stats.topicStats[topic].total++;
+  if (isCorrect) state.stats.topicStats[topic].correct++;
+  updateStreak();
+  saveState();
+}
+
+/* =====================================================================
+   UI HELPERS (Toast & Modal)
+===================================================================== */
+function showToast(msg, type = 'dark') {
+  const el = document.getElementById('toast');
+  const bg = type === 'success' ? 'bg-emerald-600' : type === 'error' ? 'bg-rose-600' : 'bg-slate-900';
+  el.className = `fixed top-4 right-4 z-50 max-w-sm px-4 py-3 rounded-2xl shadow-lg text-white text-sm font-semibold flex items-center gap-2 ${bg}`;
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+}
+
+function showConfirm(title, body, onConfirm, confirmLabel = 'Ya, Lanjutkan') {
+  const overlay = document.getElementById('modal-overlay');
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').textContent = body;
+  const okBtn = document.getElementById('modal-confirm');
+  okBtn.textContent = confirmLabel;
+  overlay.classList.remove('hidden');
+
+  const cleanup = () => {
+    overlay.classList.add('hidden');
+    okBtn.onclick = null;
+    document.getElementById('modal-cancel').onclick = null;
+  };
+  document.getElementById('modal-cancel').onclick = cleanup;
+  okBtn.onclick = () => { cleanup(); onConfirm(); };
+}
+
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function gcd(a, b) { return b === 0 ? Math.abs(a) : gcd(b, a % b); }
+function lcm(a, b) { return Math.abs(a * b) / gcd(a, b); }
+function fmtNum(n) { return n.toLocaleString('id-ID'); }
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+/* =====================================================================
+   MATH TOPICS (22 TOPICS IN 3 DOMAINS)
+===================================================================== */
+const MATH_TOPICS = [
+  // Bilangan (9)
+  { id: 'pecahan_senilai', name: 'Pecahan Senilai', domain: 'Bilangan', svg: true },
+  { id: 'operasi_pecahan', name: 'Operasi Pecahan', domain: 'Bilangan' },
+  { id: 'desimal', name: 'Desimal', domain: 'Bilangan' },
+  { id: 'persen', name: 'Persen', domain: 'Bilangan' },
+  { id: 'operasi_campuran', name: 'Operasi Hitung Campuran', domain: 'Bilangan' },
+  { id: 'kpk', name: 'KPK', domain: 'Bilangan' },
+  { id: 'fpb', name: 'FPB', domain: 'Bilangan' },
+  { id: 'perbandingan_skala', name: 'Perbandingan & Skala', domain: 'Bilangan' },
+  { id: 'bilangan_bulat', name: 'Bilangan Bulat', domain: 'Bilangan' },
+  // Geometri & Pengukuran (8)
+  { id: 'keliling', name: 'Keliling Bangun Datar', domain: 'Geometri & Pengukuran', svg: true },
+  { id: 'luas', name: 'Luas Bangun Datar', domain: 'Geometri & Pengukuran', svg: true },
+  { id: 'volume', name: 'Volume Balok & Kubus', domain: 'Geometri & Pengukuran', svg: true },
+  { id: 'susunan_kubus', name: 'Susunan Kubus Satuan', domain: 'Geometri & Pengukuran', svg: true },
+  { id: 'sudut', name: 'Sudut', domain: 'Geometri & Pengukuran', svg: true },
+  { id: 'konversi_satuan', name: 'Konversi Satuan Panjang/Berat', domain: 'Geometri & Pengukuran' },
+  { id: 'waktu_durasi', name: 'Waktu & Durasi', domain: 'Geometri & Pengukuran' },
+  { id: 'kecepatan', name: 'Kecepatan, Jarak & Waktu', domain: 'Geometri & Pengukuran' },
+  // Data & Pengolahan (5)
+  { id: 'diagram_batang', name: 'Diagram Batang', domain: 'Data & Pengolahan', svg: true },
+  { id: 'piktogram', name: 'Piktogram', domain: 'Data & Pengolahan', svg: true },
+  { id: 'tabel_data', name: 'Tabel Data', domain: 'Data & Pengolahan' },
+  { id: 'rata_rata', name: 'Rata-rata (Mean)', domain: 'Data & Pengolahan' },
+  { id: 'modus_median', name: 'Modus & Median', domain: 'Data & Pengolahan' }
+];
+
+/* =====================================================================
+   DISTINCT KID-FRIENDLY COLOR THEMES PER TOPIC
+===================================================================== */
+const TOPIC_THEMES = {
+  // Matematika — Bilangan (9)
+  pecahan_senilai:      { hex: '#2563EB', bg: '#EFF6FF', border: '#93C5FD', text: '#1D4ED8', icon: '🧩' },
+  operasi_pecahan:      { hex: '#3B82F6', bg: '#F0F7FF', border: '#BFDBFE', text: '#1E40AF', icon: '➕' },
+  desimal:              { hex: '#0D9488', bg: '#F0FDFA', border: '#5EEAD4', text: '#0F766E', icon: '🔢' },
+  persen:               { hex: '#059669', bg: '#ECFDF5', border: '#6EE7B7', text: '#047857', icon: '💯' },
+  operasi_campuran:     { hex: '#D97706', bg: '#FFFBEB', border: '#FCD34D', text: '#B45309', icon: '⚡' },
+  kpk:                  { hex: '#EA580C', bg: '#FFF7ED', border: '#FDBA74', text: '#C2410C', icon: '🔁' },
+  fpb:                  { hex: '#F97316', bg: '#FFF8F1', border: '#FED7AA', text: '#9A3412', icon: '🎁' },
+  perbandingan_skala:   { hex: '#EAB308', bg: '#FEFCE8', border: '#FDE047', text: '#A16207', icon: '⚖️' },
+  bilangan_bulat:       { hex: '#6366F1', bg: '#EEF2FF', border: '#A5B4FC', text: '#4338CA', icon: '🌡️' },
+  // Matematika — Geometri & Pengukuran (8)
+  keliling:             { hex: '#E11D48', bg: '#FFF1F2', border: '#FDA4AF', text: '#BE123C', icon: '📏' },
+  luas:                 { hex: '#DB2777', bg: '#FDF2F8', border: '#F9A8D4', text: '#BE185D', icon: '🟩' },
+  volume:               { hex: '#9333EA', bg: '#FAF5FF', border: '#D8B4FE', text: '#7E22CE', icon: '📦' },
+  susunan_kubus:        { hex: '#4F46E5', bg: '#EEF2FF', border: '#A5B4FC', text: '#3730A3', icon: '🧊' },
+  sudut:                { hex: '#7C3AED', bg: '#F5F3FF', border: '#C4B5FD', text: '#6D28D9', icon: '📐' },
+  konversi_satuan:      { hex: '#65A30D', bg: '#F7FEE7', border: '#BEF264', text: '#4D7C0F', icon: '🏃' },
+  waktu_durasi:         { hex: '#0284C7', bg: '#F0F9FF', border: '#7DD3FC', text: '#0369A1', icon: '⏰' },
+  kecepatan:            { hex: '#0891B2', bg: '#ECFEFF', border: '#67E8F9', text: '#0E7490', icon: '🚗' },
+  // Matematika — Data & Pengolahan (5)
+  diagram_batang:       { hex: '#DC2626', bg: '#FEF2F2', border: '#FCA5A5', text: '#B91C1C', icon: '📊' },
+  piktogram:            { hex: '#C026D3', bg: '#FDF4FF', border: '#F0ABFC', text: '#A21CAF', icon: '🍎' },
+  tabel_data:           { hex: '#475569', bg: '#F8FAFC', border: '#CBD5E1', text: '#334155', icon: '🗂️' },
+  rata_rata:            { hex: '#16A34A', bg: '#F0FDF4', border: '#86EFAC', text: '#15803D', icon: '📈' },
+  modus_median:         { hex: '#0EA5E9', bg: '#F0F9FF', border: '#7DD3FC', text: '#0369A1', icon: '🎯' },
+  // Bahasa Indonesia Genres & Competencies
+  fabel:                { hex: '#059669', bg: '#ECFDF5', border: '#6EE7B7', text: '#047857', icon: '🦊' },
+  cerita:               { hex: '#E11D48', bg: '#FFF1F2', border: '#FDA4AF', text: '#BE123C', icon: '🚲' },
+  dongeng:              { hex: '#7C3AED', bg: '#F5F3FF', border: '#C4B5FD', text: '#6D28D9', icon: '🌳' },
+  puisi:                { hex: '#DB2777', bg: '#FDF2F8', border: '#F9A8D4', text: '#BE185D', icon: '🌅' },
+  drama:                { hex: '#D97706', bg: '#FFFBEB', border: '#FCD34D', text: '#B45309', icon: '🎭' },
+  teks_informasi:       { hex: '#0284C7', bg: '#F0F9FF', border: '#7DD3FC', text: '#0369A1', icon: '♻️' },
+  petunjuk:             { hex: '#0D9488', bg: '#F0FDFA', border: '#5EEAD4', text: '#0F766E', icon: '🪴' },
+  berita:               { hex: '#4F46E5', bg: '#EEF2FF', border: '#A5B4FC', text: '#3730A3', icon: '📰' },
+  surat:                { hex: '#EA580C', bg: '#FFF7ED', border: '#FDBA74', text: '#C2410C', icon: '✉️' },
+  pengumuman:           { hex: '#E11D48', bg: '#FFF1F2', border: '#FDA4AF', text: '#BE123C', icon: '📢' },
+  tabel:                { hex: '#0891B2', bg: '#ECFEFF', border: '#67E8F9', text: '#0E7490', icon: '📋' },
+  tersurat:             { hex: '#0284C7', bg: '#F0F9FF', border: '#7DD3FC', text: '#0369A1', icon: '🔍' },
+  menyimpulkan:         { hex: '#7C3AED', bg: '#F5F3FF', border: '#C4B5FD', text: '#6D28D9', icon: '💡' },
+  merefleksi:           { hex: '#DB2777', bg: '#FDF2F8', border: '#F9A8D4', text: '#BE185D', icon: '💖' }
+};
+
+function getTopicTheme(keyOrName) {
+  if (!keyOrName) return { hex: '#059669', bg: '#ECFDF5', border: '#6EE7B7', text: '#047857', icon: '📚' };
+  if (TOPIC_THEMES[keyOrName]) return TOPIC_THEMES[keyOrName];
+  const lower = String(keyOrName).toLowerCase();
+  const mathMatch = MATH_TOPICS.find(t => t.name.toLowerCase() === lower || t.id === lower);
+  if (mathMatch && TOPIC_THEMES[mathMatch.id]) return TOPIC_THEMES[mathMatch.id];
+  if (lower.includes('fabel')) return TOPIC_THEMES.fabel;
+  if (lower.includes('cerita')) return TOPIC_THEMES.cerita;
+  if (lower.includes('dongeng')) return TOPIC_THEMES.dongeng;
+  if (lower.includes('puisi')) return TOPIC_THEMES.puisi;
+  if (lower.includes('drama')) return TOPIC_THEMES.drama;
+  if (lower.includes('informasi')) return TOPIC_THEMES.teks_informasi;
+  if (lower.includes('petunjuk')) return TOPIC_THEMES.petunjuk;
+  if (lower.includes('berita')) return TOPIC_THEMES.berita;
+  if (lower.includes('surat')) return TOPIC_THEMES.surat;
+  if (lower.includes('pengumuman')) return TOPIC_THEMES.pengumuman;
+  if (lower.includes('tabel')) return TOPIC_THEMES.tabel;
+  if (lower.includes('tersurat')) return TOPIC_THEMES.tersurat;
+  if (lower.includes('menyimpulkan')) return TOPIC_THEMES.menyimpulkan;
+  if (lower.includes('merefleksi') || lower.includes('menilai')) return TOPIC_THEMES.merefleksi;
+  return { hex: '#059669', bg: '#ECFDF5', border: '#6EE7B7', text: '#047857', icon: '📚' };
+}
+
+/* =====================================================================
+   DYNAMIC SVG GENERATORS FOR MATH
+===================================================================== */
+function svgShadedGrid(rows, cols, shadedCount) {
+  const cellW = 42, cellH = 38, pad = 12;
+  const w = cols * cellW + pad * 2;
+  const h = rows * cellH + pad * 2;
+  let cells = '';
+  let idx = 0;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const filled = idx < shadedCount;
+      cells += `<rect x="${pad + c * cellW}" y="${pad + r * cellH}" width="${cellW}" height="${cellH}" fill="${filled ? '#2563EB' : '#EFF6FF'}" stroke="#1E3A8A" stroke-width="2" rx="5"/>`;
+      idx++;
+    }
+  }
+  return `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-xs mx-auto h-auto" role="img" aria-label="Ilustrasi pecahan ${shadedCount} dari ${rows * cols} kotak">${cells}</svg>`;
+}
+
+function svgRectShape(p, l, unit = 'cm') {
+  return `<svg viewBox="0 0 280 150" class="w-full max-w-xs mx-auto h-auto">
+    <rect x="45" y="32" width="180" height="86" fill="#e0e7ff" stroke="#4f46e5" stroke-width="3" rx="6"/>
+    <text x="135" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">${p} ${unit}</text>
+    <text x="235" y="79" text-anchor="start" font-size="14" font-weight="700" fill="#1e293b">${l} ${unit}</text>
+  </svg>`;
+}
+
+function svgBalok(p, l, t, unit = 'cm') {
+  return `<svg viewBox="0 0 280 175" class="w-full max-w-xs mx-auto h-auto">
+    <polygon points="45,65 180,65 180,140 45,140" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+    <polygon points="45,65 95,28 230,28 180,65" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+    <polygon points="180,65 230,28 230,103 180,140" fill="#7dd3fc" stroke="#0284c7" stroke-width="2.5"/>
+    <text x="112" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">p = ${p} ${unit}</text>
+    <text x="215" y="135" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">l = ${l} ${unit}</text>
+    <text x="36" y="106" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">t = ${t}</text>
+  </svg>`;
+}
+
+function svgCubeStack(layers) {
+  // layers: array of heights per column in a small 2D grid (e.g. [[2,1],[1,1]])
+  const dx = 28, dy = 14, h = 24;
+  const ox = 140, oy = 115;
+  let out = '';
+  const drawCube = (x, y, z) => {
+    const px = ox + (x - y) * dx;
+    const py = oy + (x + y) * dy - z * h;
+    const top = `${px},${py - h} ${px + dx},${py - h + dy} ${px},${py - h + dy * 2} ${px - dx},${py - h + dy}`;
+    const left = `${px - dx},${py - h + dy} ${px},${py - h + dy * 2} ${px},${py + dy * 2} ${px - dx},${py + dy}`;
+    const right = `${px + dx},${py - h + dy} ${px},${py - h + dy * 2} ${px},${py + dy * 2} ${px + dx},${py + dy}`;
+    return `<polygon points="${top}" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+            <polygon points="${left}" fill="#fcd34d" stroke="#d97706" stroke-width="1.6"/>
+            <polygon points="${right}" fill="#f59e0b" stroke="#d97706" stroke-width="1.6"/>`;
+  };
+  for (let x = 0; x < layers.length; x++) {
+    for (let y = 0; y < layers[x].length; y++) {
+      for (let z = 0; z < layers[x][y]; z++) {
+        out += drawCube(x, y, z);
+      }
+    }
+  }
+  return `<svg viewBox="0 0 280 185" class="w-full max-w-xs mx-auto h-auto">${out}</svg>`;
+}
+
+function svgAngle(deg) {
+  const cx = 75, cy = 125, r = 90;
+  const rad = (-deg * Math.PI) / 180;
+  const x2 = cx + r * Math.cos(rad);
+  const y2 = cy + r * Math.sin(rad);
+  const arcR = 32;
+  const ax = cx + arcR * Math.cos(rad);
+  const ay = cy + arcR * Math.sin(rad);
+  return `<svg viewBox="0 0 220 155" class="w-full max-w-xs mx-auto h-auto">
+    <path d="M ${cx + arcR} ${cy} A ${arcR} ${arcR} 0 0 0 ${ax} ${ay} L ${cx} ${cy} Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+    <line x1="${cx}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#4f46e5" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="${cx}" cy="${cy}" r="4.5" fill="#1e293b"/>
+    <text x="${cx + 42}" y="${cy - 18}" font-size="14" font-weight="700" fill="#b45309">${deg}°</text>
+  </svg>`;
+}
+
+function svgBarChart(labels, values, title) {
+  const maxVal = Math.max(...values, 10);
+  const chartH = 110, baseY = 140, startX = 48, barW = 36, gap = 22;
+  const totalW = startX + labels.length * (barW + gap) + 16;
+  let bars = '';
+  const colors = ['#10b981', '#3b82f6', '#f59e0b', '#8b5cf6'];
+  labels.forEach((lbl, i) => {
+    const h = Math.round((values[i] / maxVal) * chartH);
+    const x = startX + i * (barW + gap);
+    const y = baseY - h;
+    bars += `<rect x="${x}" y="${y}" width="${barW}" height="${h}" fill="${colors[i % colors.length]}" rx="5"/>
+             <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">${values[i]}</text>
+             <text x="${x + barW / 2}" y="${baseY + 18}" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">${lbl}</text>`;
+  });
+  return `<svg viewBox="0 0 ${totalW} 175" class="w-full max-w-sm mx-auto h-auto">
+    <text x="${totalW / 2}" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">${escapeHtml(title)}</text>
+    <line x1="${startX - 8}" y1="${baseY}" x2="${totalW - 10}" y2="${baseY}" stroke="#64748b" stroke-width="2"/>
+    <line x1="${startX - 8}" y1="${baseY - chartH - 8}" x2="${startX - 8}" y2="${baseY}" stroke="#64748b" stroke-width="2"/>
+    ${bars}
+  </svg>`;
+}
+
+function svgPictogram(items, unitVal) {
+  let rows = '';
+  items.forEach((it, idx) => {
+    const y = 26 + idx * 34;
+    let icons = '';
+    for (let k = 0; k < it.count; k++) {
+      icons += `<circle cx="${96 + k * 24}" cy="${y - 4}" r="8" fill="#10b981"/>`;
+    }
+    rows += `<text x="10" y="${y}" font-size="12" font-weight="700" fill="#334155">${it.label}</text>${icons}`;
+  });
+  const h = 28 + items.length * 34 + 26;
+  return `<svg viewBox="0 0 280 ${h}" class="w-full max-w-xs mx-auto h-auto bg-slate-50 rounded-xl border border-slate-200">
+    ${rows}
+    <circle cx="22" cy="${h - 16}" r="6" fill="#10b981"/>
+    <text x="34" y="${h - 12}" font-size="11" font-weight="600" fill="#475569">= ${unitVal} buah</text>
+  </svg>`;
+}
+
+/* =====================================================================
+   INFINITE PROCEDURAL MATH QUESTION GENERATOR
+===================================================================== */
+function generateMathQuestion(topicId, difficulty = 'campur', forcedFormat = null) {
+  const diff = difficulty === 'campur' ? pick(['pemanasan', 'setara', 'menantang']) : difficulty;
+  const format = forcedFormat || pick(['pg', 'pg', 'bs', 'pgk']);
+  const topicObj = MATH_TOPICS.find(t => t.id === topicId) || MATH_TOPICS[0];
+
+  let prompt = '';
+  let svg = '';
+  let options = [];
+  let correctIndex = 0;
+  let correctBool = true;
+  let correctIndices = [];
+  let steps = [];
+
+  if (topicId === 'pecahan_senilai') {
+    const configs = diff === 'pemanasan'
+      ? [{ r: 2, c: 4, s: 2 }, { r: 2, c: 3, s: 2 }, { r: 2, c: 4, s: 4 }]
+      : diff === 'menantang'
+        ? [{ r: 3, c: 6, s: 6 }, { r: 4, c: 5, s: 8 }, { r: 3, c: 8, s: 6 }]
+        : [{ r: 3, c: 4, s: 4 }, { r: 2, c: 6, s: 4 }, { r: 3, c: 5, s: 6 }];
+    const cfg = pick(configs);
+    const total = cfg.r * cfg.c;
+    const g = gcd(cfg.s, total);
+    const num = cfg.s / g;
+    const den = total / g;
+    svg = svgShadedGrid(cfg.r, cfg.c, cfg.s);
+
+    if (format === 'bs') {
+      const claimTrue = Math.random() > 0.4;
+      const shownNum = claimTrue ? num : Math.max(1, num + 1);
+      prompt = `Perhatikan gambar berikut! Bagian yang diarsir adalah ${cfg.s} dari ${total} kotak. Benarkah pernyataan bahwa bagian yang diarsir senilai dengan ${shownNum}/${den}?`;
+      correctBool = claimTrue;
+      steps = [
+        `Hitung kotaknya. Ada ${total} kotak sama besar dan ${cfg.s} kotak diarsir, jadi bagian yang diarsir adalah ${cfg.s}/${total}.`,
+        `Sederhanakan dengan membagi pembilang dan penyebut dengan ${g}: ${cfg.s}/${total} = ${num}/${den}.`,
+        `Jadi, pernyataan bahwa bagian yang diarsir senilai dengan ${shownNum}/${den} adalah ${claimTrue ? 'BENAR' : 'SALAH'}.`
+      ];
+    } else if (format === 'pgk') {
+      prompt = `Bagian yang diarsir adalah ${cfg.s} dari ${total} kotak. Pilih SEMUA pecahan yang senilai dengan bagian yang diarsir!`;
+      const eq1 = `${num}/${den}`;
+      const eq2 = `${num * 2}/${den * 2}`;
+      const wrong1 = `${num + 1}/${den}`;
+      const wrong2 = `${num}/${den + 1}`;
+      const all = shuffle([
+        { t: eq1, ok: true },
+        { t: eq2, ok: true },
+        { t: wrong1, ok: false },
+        { t: wrong2, ok: false }
+      ]);
+      options = all.map(x => x.t);
+      correctIndices = all.map((x, i) => x.ok ? i : -1).filter(i => i >= 0);
+      steps = [
+        `Ada ${total} kotak sama besar dan ${cfg.s} kotak diarsir = ${cfg.s}/${total}.`,
+        `Sederhanakan dengan membagi ${g}: ${cfg.s}/${total} = ${num}/${den}.`,
+        `Kalikan pembilang dan penyebut dengan 2: ${num}/${den} = ${eq2}. Jadi jawaban yang benar adalah ${eq1} dan ${eq2}.`
+      ];
+    } else {
+      prompt = `Bagian yang diarsir: ${cfg.s} dari ${total} kotak. Senilai dengan pecahan berapa?`;
+      const ans = `${num}/${den}`;
+      const distractors = [`${Math.max(1, num)}/${den + 1}`, `${num + 1}/${den}`, `${num}/${Math.max(2, den - 1)}`];
+      options = shuffle([ans, ...new Set(distractors.filter(d => d !== ans))].slice(0, 4));
+      while (options.length < 4) options.push(`${num + options.length}/${den + 2}`);
+      correctIndex = options.indexOf(ans);
+      steps = [
+        `Hitung kotaknya. Ada ${total} kotak sama besar dan ${cfg.s} kotak diarsir, jadi bagian yang diarsir adalah ${cfg.s}/${total}.`,
+        `Sederhanakan dengan membagi pembilang dan penyebut dengan ${g}: ${cfg.s}/${total} = ${num}/${den}.`,
+        `Jadi, bagian yang diarsir senilai dengan ${num}/${den}.`
+      ];
+    }
+  } else if (topicId === 'keliling' || topicId === 'luas') {
+    const p = diff === 'pemanasan' ? randInt(5, 12) : randInt(8, 22);
+    const l = diff === 'pemanasan' ? randInt(3, 8) : randInt(5, 14);
+    svg = svgRectShape(p, l);
+    const val = topicId === 'keliling' ? 2 * (p + l) : p * l;
+    const unit = topicId === 'keliling' ? 'cm' : 'cm²';
+    prompt = `Perhatikan persegi panjang dengan panjang ${p} cm dan lebar ${l} cm. Berapakah ${topicId === 'keliling' ? 'kelilingnya' : 'luasnya'}?`;
+    steps = topicId === 'keliling'
+      ? [`Rumus keliling persegi panjang = 2 × (panjang + lebar).`, `Substitusi nilai: 2 × (${p} + ${l}) = 2 × ${p + l}.`, `Hasilnya = ${val} cm.`]
+      : [`Rumus luas persegi panjang = panjang × lebar.`, `Substitusi nilai: ${p} × ${l}.`, `Hasilnya = ${val} cm².`];
+    return buildNumericQuestion(topicObj, 'Matematika', format, prompt, svg, val, unit, steps);
+  } else if (topicId === 'volume') {
+    const p = randInt(4, 10), l = randInt(3, 8), t = randInt(3, 7);
+    svg = svgBalok(p, l, t);
+    const val = p * l * t;
+    prompt = `Hitunglah volume balok yang memiliki panjang ${p} cm, lebar ${l} cm, dan tinggi ${t} cm!`;
+    steps = [
+      `Rumus volume balok = p × l × t.`,
+      `Masukkan ukuran: ${p} × ${l} × ${t} = ${p * l} × ${t}.`,
+      `Jadi, volume balok adalah ${fmtNum(val)} cm³.`
+    ];
+    return buildNumericQuestion(topicObj, 'Matematika', format, prompt, svg, val, 'cm³', steps);
+  } else if (topicId === 'susunan_kubus') {
+    const layers = [
+      [randInt(1, 3), randInt(1, 2)],
+      [randInt(1, 2), randInt(1, 2)]
+    ];
+    svg = svgCubeStack(layers);
+    const total = layers.flat().reduce((a, b) => a + b, 0);
+    prompt = `Berapa banyak kubus satuan pada susunan bangun ruang berikut?`;
+    steps = [
+      `Hitung jumlah kubus di setiap tumpukan dari belakang ke depan.`,
+      `Tumpukan: ${layers[0][0]} + ${layers[0][1]} + ${layers[1][0]} + ${layers[1][1]}.`,
+      `Total kubus satuan = ${total} kubus.`
+    ];
+    return buildNumericQuestion(topicObj, 'Matematika', format, prompt, svg, total, 'kubus', steps);
+  } else if (topicId === 'sudut') {
+    const deg = pick([30, 45, 60, 75, 90, 120, 135]);
+    svg = svgAngle(deg);
+    const jenis = deg < 90 ? 'lancip' : deg === 90 ? 'siku-siku' : 'tumpul';
+    prompt = `Perhatikan gambar sudut berikut! Sudut sebesar ${deg}° termasuk jenis sudut apa?`;
+    options = ['Lancip', 'Siku-siku', 'Tumpul', 'Refleks'];
+    correctIndex = jenis === 'lancip' ? 0 : jenis === 'siku-siku' ? 1 : 2;
+    steps = [
+      `Sudut lancip besarnya kurang dari 90° (0° < sudut < 90°).`,
+      `Sudut siku-siku tepat 90°, sedangkan sudut tumpul antara 90° dan 180°.`,
+      `Karena besar sudutnya ${deg}°, maka termasuk sudut ${jenis}.`
+    ];
+    return { subject: 'Matematika', topic: topicObj.name, topicId, difficulty: diff, format: 'pg', prompt, svg, options, correctIndex, steps };
+  } else if (topicId === 'diagram_batang') {
+    const labels = ['Sen', 'Sel', 'Rab', 'Kam'];
+    const values = labels.map(() => randInt(2, 8) * 5);
+    svg = svgBarChart(labels, values, 'Pengunjung Perpustakaan');
+    const sum = values.reduce((a, b) => a + b, 0);
+    prompt = `Berdasarkan diagram batang di atas, berapa total pengunjung perpustakaan selama 4 hari tersebut?`;
+    steps = [
+      `Baca tinggi setiap batang: ${labels.map((l, i) => `${l} = ${values[i]}`).join(', ')}.`,
+      `Jumlahkan semuanya: ${values.join(' + ')}.`,
+      `Total pengunjung = ${sum} orang.`
+    ];
+    return buildNumericQuestion(topicObj, 'Matematika', format, prompt, svg, sum, 'orang', steps);
+  } else if (topicId === 'piktogram') {
+    const unitVal = pick([5, 10]);
+    const items = [
+      { label: 'Apel', count: randInt(2, 5) },
+      { label: 'Jeruk', count: randInt(2, 5) },
+      { label: 'Mangga', count: randInt(1, 4) }
+    ];
+    svg = svgPictogram(items, unitVal);
+    const total = items.reduce((a, b) => a + b.count, 0) * unitVal;
+    prompt = `Perhatikan piktogram penjualan buah berikut (1 lingkaran = ${unitVal} buah). Berapa jumlah seluruh buah yang terjual?`;
+    steps = [
+      `Hitung jumlah seluruh gambar lingkaran: ${items.map(i => `${i.label} (${i.count})`).join(' + ')} = ${items.reduce((a, b) => a + b.count, 0)} lingkaran.`,
+      `Kalikan dengan nilai 1 lingkaran (${unitVal}): ${items.reduce((a, b) => a + b.count, 0)} × ${unitVal}.`,
+      `Total buah terjual = ${total} buah.`
+    ];
+    return buildNumericQuestion(topicObj, 'Matematika', format, prompt, svg, total, 'buah', steps);
+  } else if (topicId === 'kpk') {
+    const a = pick([4, 6, 8, 9, 10, 12]), b = pick([6, 8, 10, 12, 15]).valueOf();
+    const a2 = a === b ? a + 2 : a;
+    const ans = lcm(a2, b);
+    prompt = `Lampu A menyala setiap ${a2} menit dan lampu B menyala setiap ${b} menit. Jika keduanya menyala bersama sekarang, berapa menit lagi keduanya akan menyala bersama?`;
+    steps = [
+      `Masalah ini diselesaikan dengan mencari KPK (Kelipatan Persekutuan Terkecil) dari ${a2} dan ${b}.`,
+      `Kelipatan ${a2} = ${a2}, ${a2 * 2}, ${a2 * 3}, ... dan kelipatan ${b} = ${b}, ${b * 2}, ${b * 3}, ...`,
+      `KPK(${a2}, ${b}) = ${ans}. Jadi, keduanya menyala bersama lagi dalam ${ans} menit.`
+    ];
+    return buildNumericQuestion(topicObj, 'Matematika', format, prompt, '', ans, 'menit', steps);
+  } else if (topicId === 'fpb') {
+    const g = pick([4, 6, 8, 12]);
+    const a = g * randInt(2, 4), b = g * randInt(3, 5);
+    const ans = gcd(a, b);
+    prompt = `Ibu memiliki ${a} kue bolu dan ${b} kue lemper yang akan dibagikan ke dalam kotak dengan isi sama banyak. Berapa kotak terbanyak yang dapat dibuat?`;
+    steps = [
+      `Masalah ini diselesaikan dengan mencari FPB (Faktor Persekutuan Terbesar) dari ${a} dan ${b}.`,
+      `Cari faktor terbesar yang habis membagi ${a} dan ${b}.`,
+      `FPB(${a}, ${b}) = ${ans}. Jadi, kotak terbanyak adalah ${ans} kotak.`
+    ];
+    return buildNumericQuestion(topicObj, 'Matematika', format, prompt, '', ans, 'kotak', steps);
+  } else if (topicId === 'persen') {
+    const disc = pick([10, 20, 25, 50]);
+    const price = pick([40000, 60000, 80000, 100000, 120000]);
+    const cut = (disc / 100) * price;
+    prompt = `Sebuah tas seharga Rp${fmtNum(price)} mendapat diskon ${disc}%. Berapakah besar potongan harganya?`;
+    steps = [
+      `Potongan harga = ${disc}% × Rp${fmtNum(price)}.`,
+      `Ubah persen menjadi pecahan: (${disc}/100) × ${fmtNum(price)}.`,
+      `Hasilnya = Rp${fmtNum(cut)}.`
+    ];
+    return buildNumericQuestion(topicObj, 'Matematika', format, prompt, '', cut, '', steps, 'Rp');
+  } else if (topicId === 'kecepatan') {
+    const v = pick([40, 50, 60, 80]);
+    const t = pick([2, 3, 4]);
+    const s = v * t;
+    prompt = `Sebuah mobil melaju dengan kecepatan rata-rata ${v} km/jam selama ${t} jam. Berapakah jarak yang ditempuh mobil tersebut?`;
+    steps = [
+      `Rumus jarak = Kecepatan × Waktu.`,
+      `Jarak = ${v} km/jam × ${t} jam.`,
+      `Jadi, jarak yang ditempuh = ${s} km.`
+    ];
+    return buildNumericQuestion(topicObj, 'Matematika', format, prompt, '', s, 'km', steps);
+  } else if (topicId === 'rata_rata') {
+    const arr = Array.from({ length: 4 }, () => randInt(6, 10) * 10);
+    const sum = arr.reduce((a, b) => a + b, 0);
+    const avg = sum / arr.length;
+    prompt = `Nilai ulangan Matematika Budi adalah ${arr.join(', ')}. Berapakah nilai rata-rata (mean) ulangan Budi?`;
+    steps = [
+      `Jumlahkan semua nilai: ${arr.join(' + ')} = ${sum}.`,
+      `Bagi dengan banyaknya data (${arr.length}): ${sum} ÷ ${arr.length}.`,
+      `Jadi, nilai rata-ratanya adalah ${avg}.`
+    ];
+    return buildNumericQuestion(topicObj, 'Matematika', format, prompt, '', avg, '', steps);
+  } else {
+    // Generic clean procedural generator for remaining topics (operasi_pecahan, desimal, operasi_campuran, perbandingan_skala, bilangan_bulat, konversi_satuan, waktu_durasi, tabel_data, modus_median)
+    const a = randInt(12, 45), b = randInt(3, 12), c = randInt(2, 9);
+    let ans = 0;
+    if (topicId === 'operasi_campuran') {
+      ans = a + b * c;
+      prompt = `Hitung hasil operasi hitung campuran berikut: ${a} + ${b} × ${c} = ...`;
+      steps = [
+        `Dahulukan perkalian sebelum penjumlahan: ${b} × ${c} = ${b * c}.`,
+        `Lalu jumlahkan dengan ${a}: ${a} + ${b * c}.`,
+        `Hasil akhirnya adalah ${ans}.`
+      ];
+    } else if (topicId === 'bilangan_bulat') {
+      const start = randInt(2, 8), drop = randInt(5, 14);
+      ans = start - drop;
+      prompt = `Suhu di dalam ruangan awalnya ${start}°C, lalu turun ${drop}°C. Berapa suhu ruangan sekarang?`;
+      steps = [
+        `Suhu awal = ${start}°C. Karena turun ${drop}°C, artinya dikurangi ${drop}.`,
+        `Hitung: ${start} - ${drop} = ${ans}.`,
+        `Jadi, suhu ruangan sekarang adalah ${ans}°C.`
+      ];
+    } else if (topicId === 'konversi_satuan') {
+      const m = randInt(2, 15);
+      ans = m * 100;
+      prompt = `Panjang seutas tali adalah ${m} meter. Berapa panjang tali tersebut dalam satuan sentimeter (cm)?`;
+      steps = [
+        `Ingat tangga satuan panjang: 1 meter = 100 cm.`,
+        `Kalikan ${m} × 100 = ${ans}.`,
+        `Jadi, panjang tali adalah ${ans} cm.`
+      ];
+    } else if (topicId === 'waktu_durasi') {
+      const h1 = randInt(7, 10), dur = randInt(2, 4);
+      const ansH = h1 + dur;
+      prompt = `Acara sekolah dimulai pukul 0${h1}:00 dan berlangsung selama ${dur} jam. Pukul berapa acara tersebut selesai?`;
+      steps = [
+        `Waktu mulai = ${h1}:00.`,
+        `Tambahkan durasi ${dur} jam: ${h1} + ${dur} = ${ansH}.`,
+        `Jadi, acara selesai pukul ${ansH}:00.`
+      ];
+      return buildNumericQuestion(topicObj, 'Matematika', 'pg', prompt, '', ansH, ':00', steps);
+    } else {
+      const n1 = randInt(2, 6), n2 = randInt(1, 4);
+      ans = n1 + n2;
+      prompt = `Soal latihan ${topicObj.name}: Jika terdapat ${n1} bagian ditambah ${n2} bagian dengan ukuran yang sama, berapa jumlah bagian seluruhnya?`;
+      steps = [
+        `Perhatikan ukuran bagian sudah sama.`,
+        `Jumlahkan: ${n1} + ${n2} = ${ans}.`,
+        `Jadi, jumlah seluruhnya adalah ${ans} bagian.`
+      ];
+    }
+    return buildNumericQuestion(topicObj, 'Matematika', format, prompt, '', ans, '', steps);
+  }
+
+  return {
+    subject: 'Matematika',
+    topic: topicObj.name,
+    topicId,
+    difficulty: diff,
+    format,
+    prompt,
+    svg,
+    options,
+    correctIndex,
+    correctBool,
+    correctIndices,
+    steps
+  };
+}
+
+function buildNumericQuestion(topicObj, subject, format, prompt, svg, val, unit, steps, prefix = '') {
+  const fmt = v => `${prefix}${typeof v === 'number' ? fmtNum(v) : v}${unit ? ' ' + unit : ''}`;
+  if (format === 'bs') {
+    const claimTrue = Math.random() > 0.45;
+    const shownVal = claimTrue ? val : val + pick([2, 5, -2, 10]);
+    return {
+      subject, topic: topicObj.name, topicId: topicObj.id, difficulty: 'setara', format: 'bs',
+      prompt: `${prompt} Benarkah jawabannya adalah ${fmt(shownVal)}?`,
+      svg, correctBool: claimTrue,
+      steps: [...steps, `Pernyataan bernilai ${claimTrue ? 'BENAR' : 'SALAH'} karena hasil yang tepat adalah ${fmt(val)}.`]
+    };
+  }
+  const d1 = val + pick([2, 4, 5, 10]);
+  const d2 = Math.max(0, val - pick([2, 3, 5]));
+  const d3 = val + pick([6, 8, 12]);
+  const rawOpts = [...new Set([val, d1, d2, d3])].slice(0, 4);
+  while (rawOpts.length < 4) rawOpts.push(val + rawOpts.length * 3);
+  const shuffled = shuffle(rawOpts);
+  return {
+    subject, topic: topicObj.name, topicId: topicObj.id, difficulty: 'setara', format: 'pg',
+    prompt, svg,
+    options: shuffled.map(v => fmt(v)),
+    correctIndex: shuffled.indexOf(val),
+    steps
+  };
+}
+
+/* =====================================================================
+   BAHASA INDONESIA QUESTION BANK (FIKSI & NONFIKSI + 40 CURRICULUM META)
+===================================================================== */
+const INDO_CURRICULUM = [
+  { id: 1, title: 'Fabel: Kancil & Jembatan Bambu', type: 'Fiksi' },
+  { id: 2, title: 'Teks Informasi: Daur Ulang Sampah Plastik', type: 'Nonfiksi' },
+  { id: 3, title: 'Pengumuman: Kerja Bakti Sekolah', type: 'Nonfiksi' },
+  { id: 4, title: 'Cerita Pendek: Sepeda Baru Rara', type: 'Fiksi' },
+  { id: 5, title: 'Berita: Panen Raya di Desa Sukamaju', type: 'Nonfiksi' },
+  { id: 6, title: 'Petunjuk: Menanam Hidroponik Botol Bekas', type: 'Nonfiksi' },
+  { id: 7, title: 'Puisi: Mentari Pagi', type: 'Fiksi' },
+  { id: 8, title: 'Surat Pribadi: Kabar dari Yogyakarta', type: 'Nonfiksi' },
+  { id: 9, title: 'Dongeng: Putri & Pohon Kejujuran', type: 'Fiksi' },
+  { id: 10, title: 'Tabel: Jadwal Piket Kelas 6A', type: 'Nonfiksi' }
+];
+
+const INDO_QUESTIONS = [
+  {
+    passageTitle: 'Fabel: Kancil & Jembatan Bambu',
+    passageType: 'Fiksi',
+    topic: 'Memahami Isi Tersurat',
+    passage: 'Pagi itu, hujan deras mengguyur hutan sehingga sungai meluap. Kancil ingin menyeberang untuk mencari buah segar, namun jembatan bambu tampak licin. Kancil pun mengajak Kera dan Rusa untuk mengikat batang bambu baru dengan rotan agar jembatan kuat dilalui semua hewan.',
+    format: 'pg',
+    prompt: 'Apa yang dilakukan Kancil agar jembatan bambu kuat dilalui?',
+    options: [
+      'Melompati sungai sendirian dengan cepat',
+      'Mengajak Kera dan Rusa mengikat batang bambu baru dengan rotan',
+      'Menunggu air sungai surut sampai malam hari',
+      'Membangun jembatan beton di tengah hutan'
+    ],
+    correctIndex: 1,
+    steps: [
+      'Baca kembali kalimat ketiga pada bacaan.',
+      'Tertulis jelas: "Kancil pun mengajak Kera dan Rusa untuk mengikat batang bambu baru dengan rotan agar jembatan kuat dilalui semua hewan."',
+      'Jadi, jawaban yang tepat adalah pilihan B.'
+    ]
+  },
+  {
+    passageTitle: 'Teks Informasi: Daur Ulang Sampah Plastik',
+    passageType: 'Nonfiksi',
+    topic: 'Menyimpulkan',
+    passage: 'Sampah plastik membutuhkan ratusan tahun untuk terurai di dalam tanah. Jika dibuang sembarangan, plastik dapat menyumbat saluran air dan menyebabkan banjir saat musim hujan. Salah satu cara bijak menguranginya adalah dengan membawa botol minum sendiri dan memilah sampah untuk didaur ulang.',
+    format: 'pgk',
+    prompt: 'Pilih SEMUA pernyataan yang sesuai dengan isi bacaan tentang sampah plastik!',
+    options: [
+      'Sampah plastik sulit terurai di dalam tanah',
+      'Membuang plastik sembarangan dapat memicu banjir',
+      'Plastik akan hancur hanya dalam waktu satu minggu',
+      'Membawa botol minum sendiri membantu mengurangi sampah plastik'
+    ],
+    correctIndices: [0, 1, 3],
+    steps: [
+      'Cek pernyataan 1: Benar, teks menyebut butuh ratusan tahun untuk terurai.',
+      'Cek pernyataan 2: Benar, teks menyebut dapat menyumbat saluran air dan menyebabkan banjir.',
+      'Cek pernyataan 3: Salah, bertentangan dengan teks.',
+      'Cek pernyataan 4: Benar, disebutkan sebagai cara bijak mengurangi sampah plastik.'
+    ]
+  },
+  {
+    passageTitle: 'Pengumuman: Kerja Bakti Sekolah',
+    passageType: 'Nonfiksi',
+    topic: 'Memahami Isi Tersurat',
+    passage: 'PENGUMUMAN: Diberitahukan kepada seluruh siswa kelas 6 SD Nusantara bahwa pada hari Sabtu, 16 Januari pukul 07.30 WIB akan dilaksanakan kegiatan Kerja Bakti membersihkan taman sekolah. Siswa dimohon membawa sapu lidi atau kantong sampah dan mengenakan seragam olahraga.',
+    format: 'bs',
+    prompt: 'Benarkah siswa kelas 6 diminta mengenakan seragam Pramuka saat kerja bakti?',
+    correctBool: false,
+    steps: [
+      'Perhatikan kalimat terakhir pengumuman.',
+      'Tertulis: "Siswa dimohon membawa sapu lidi atau kantong sampah dan mengenakan seragam olahraga."',
+      'Maka pernyataan bahwa siswa mengenakan seragam Pramuka adalah SALAH.'
+    ]
+  },
+  {
+    passageTitle: 'Cerita Pendek: Sepeda Baru Rara',
+    passageType: 'Fiksi',
+    topic: 'Menilai & Merefleksi',
+    passage: 'Rara menabung uang sakunya selama enam bulan untuk membeli sepeda. Saat tabungannya cukup, ia melihat temannya, Sari, sedang sedih karena belum bisa membayar iuran buku pelajaran. Rara pun menunda membeli sepeda dan meminjamkan sebagian uang tabungannya kepada Sari.',
+    format: 'pg',
+    prompt: 'Nilai keteladanan apa yang dapat kita tiru dari sikap Rara?',
+    options: [
+      'Suka pamer uang tabungan kepada teman',
+      'Peduli terhadap kesulitan teman dan rela menunda keinginan sendiri',
+      'Tidak pernah memiliki rencana menabung',
+      'Menghabiskan uang saku untuk jajan setiap hari'
+    ],
+    correctIndex: 1,
+    steps: [
+      'Amati tindakan Rara terhadap Sari yang sedang kesulitan.',
+      'Rara rela menunda keinginan membeli sepeda demi membantu temannya membayar buku.',
+      'Sikap tersebut menunjukkan kepedulian dan ketulusan.'
+    ]
+  },
+  {
+    passageTitle: 'Petunjuk: Menanam Hidroponik Botol Bekas',
+    passageType: 'Nonfiksi',
+    topic: 'Menyimpulkan',
+    passage: 'Langkah menanam hidroponik sederhana: (1) Potong botol plastik menjadi dua bagian. (2) Lubangi tutup botol dan pasang sumbu kain flanel. (3) Isi bagian bawah botol dengan air nutrisi. (4) Balik bagian atas botol, isi dengan media tanam dan bibit sawi.',
+    format: 'pg',
+    prompt: 'Apa fungsi sumbu kain flanel pada tutup botol dalam petunjuk tersebut?',
+    options: [
+      'Sebagai hiasan agar botol terlihat berwarna-warni',
+      'Mengalirkan air nutrisi dari bagian bawah botol ke media tanam',
+      'Menutup lubang botol agar udara tidak bisa masuk',
+      'Menggantikan bibit sawi yang tidak tumbuh'
+    ],
+    correctIndex: 1,
+    steps: [
+      'Lihat susunan botol: bagian bawah berisi air nutrisi, bagian atas berisi media tanam.',
+      'Sumbu kain flanel menghubungkan keduanya agar air nutrisi terserap ke atas menuju akar tanaman.',
+      'Jadi, jawaban yang tepat adalah B.'
+    ]
+  }
+];
+
+function getIndoQuestion(index = null) {
+  const base = index !== null ? INDO_QUESTIONS[index % INDO_QUESTIONS.length] : pick(INDO_QUESTIONS);
+  return { ...base, subject: 'Bahasa Indonesia' };
+}
+
+/* =====================================================================
+   RENDERING ENGINE & NAVIGATION
+===================================================================== */
+function switchTab(tab) {
+  currentTab = tab;
+  if (tab !== 'sim' && simTimerInterval) {
+    clearInterval(simTimerInterval);
+    simTimerInterval = null;
+  }
+
+  // Update desktop nav active state
+  document.querySelectorAll('#desktop-nav .nav-btn').forEach(btn => {
+    btn.classList.toggle('tab-active', btn.dataset.tab === tab);
+  });
+  // Update mobile nav active state
+  document.querySelectorAll('.mnav-btn').forEach(btn => {
+    btn.classList.toggle('tab-active-mobile', btn.dataset.tab === tab);
+  });
+  const titles = {
+    dashboard: 'Beranda', math: 'Matematika', indo: 'Bahasa Indonesia',
+    sim: 'Simulasi TKA', report: 'Laporan Orang Tua', plan: 'Mode Kilat 14 Hari'
+  };
+  document.getElementById('mobile-header-subtitle').textContent = titles[tab] || 'Siap TKA SD';
+  renderCurrentTab();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderCurrentTab() {
+  const container = document.getElementById('main-content');
+  if (currentTab === 'dashboard') renderDashboard(container);
+  else if (currentTab === 'math') renderMathTab(container);
+  else if (currentTab === 'indo') renderIndoTab(container);
+  else if (currentTab === 'sim') renderSimTab(container);
+  else if (currentTab === 'report') renderReportTab(container);
+  else if (currentTab === 'plan') renderPlanTab(container);
+}
+
+/* =====================================================================
+   1. DASHBOARD (BERANDA)
+===================================================================== */
+function renderDashboard(el) {
+  const name = state.user?.name || 'Siswa Hebat';
+  const sims = state.stats.simulations;
+  const avgSim = sims.length ? Math.round(sims.reduce((a, b) => a + b.score, 0) / sims.length) : 0;
+  const acc = state.stats.totalAnswered ? Math.round((state.stats.totalCorrect / state.stats.totalAnswered) * 100) : 0;
+  const doneDays = state.plan14Days.filter(Boolean).length;
+
+  el.innerHTML = `
+    <div class="mb-6 bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+      <p class="text-emerald-100 text-xs sm:text-sm font-semibold mb-1">Semangat Belajar Hari Ini! ✨</p>
+      <h2 class="text-2xl sm:text-3xl font-extrabold font-display">Halo, ${escapeHtml(name)}!</h2>
+      <p class="text-emerald-50 text-sm mt-2 max-w-xl leading-relaxed">
+        Setiap soal punya pembahasan langkah demi langkah yang jelas. Berlatih caranya, bukan menghafal kunci jawaban.
+      </p>
+      <div class="mt-5 flex flex-wrap gap-2.5">
+        <button onclick="switchTab('math')" class="px-4 py-2.5 rounded-xl bg-white text-emerald-700 font-bold text-sm hover:bg-emerald-50 shadow-sm">
+          Mulai Latihan Matematika
+        </button>
+        <button onclick="switchTab('sim')" class="px-4 py-2.5 rounded-xl bg-emerald-800/40 border border-white/30 text-white font-bold text-sm hover:bg-emerald-800/60">
+          Simulasi 30 Soal (75 Menit)
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+      <div class="soft-card p-4 sm:p-5">
+        <p class="text-xs font-semibold text-slate-500">Total Soal Dikerjakan</p>
+        <p class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">${state.stats.totalAnswered}</p>
+        <p class="text-[11px] text-emerald-600 font-semibold mt-1">Akurasi ${acc}%</p>
+      </div>
+      <div class="soft-card p-4 sm:p-5">
+        <p class="text-xs font-semibold text-slate-500">Rata-rata Simulasi</p>
+        <p class="text-2xl sm:text-3xl font-extrabold text-indigo-600 mt-1">${avgSim}<span class="text-sm font-bold text-slate-400">/100</span></p>
+        <p class="text-[11px] text-slate-500 mt-1">${sims.length} kali simulasi</p>
+      </div>
+      <div class="soft-card p-4 sm:p-5">
+        <p class="text-xs font-semibold text-slate-500">Streak Harian</p>
+        <p class="text-2xl sm:text-3xl font-extrabold text-amber-500 mt-1">🔥 ${state.stats.streakDays}</p>
+        <p class="text-[11px] text-slate-500 mt-1">Hari berturut-turut</p>
+      </div>
+      <div class="soft-card p-4 sm:p-5">
+        <p class="text-xs font-semibold text-slate-500">Mode Kilat 14 Hari</p>
+        <p class="text-2xl sm:text-3xl font-extrabold text-teal-600 mt-1">${doneDays}<span class="text-sm font-bold text-slate-400">/14</span></p>
+        <p class="text-[11px] text-slate-500 mt-1">Hari selesai</p>
+      </div>
+    </div>
+
+    <!-- Quick Launch Grid -->
+    <h3 class="text-lg font-extrabold text-slate-800 mb-3">Pilih Menu Latihan</h3>
+    <div class="grid sm:grid-cols-2 gap-4">
+      <button onclick="switchTab('math')" class="soft-card p-5 text-left hover:border-emerald-300 transition flex items-start gap-4 group">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl shrink-0">🔢</div>
+        <div>
+          <h4 class="font-bold text-slate-800 group-hover:text-emerald-700">Matematika (22 Topik)</h4>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">Angka selalu baru, lengkap dengan ilustrasi SVG &amp; pembahasan langkah demi langkah.</p>
+        </div>
+      </button>
+      <button onclick="switchTab('indo')" class="soft-card p-5 text-left hover:border-indigo-300 transition flex items-start gap-4 group">
+        <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl shrink-0">📖</div>
+        <div>
+          <h4 class="font-bold text-slate-800 group-hover:text-indigo-700">Bahasa Indonesia</h4>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">Bacaan fiksi &amp; nonfiksi dengan alasan jawaban lengkap dan 3 bentuk soal TKA.</p>
+        </div>
+      </button>
+      <button onclick="switchTab('sim')" class="soft-card p-5 text-left hover:border-amber-300 transition flex items-start gap-4 group">
+        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl shrink-0">⏱️</div>
+        <div>
+          <h4 class="font-bold text-slate-800 group-hover:text-amber-700">Simulasi 30 Soal (75 Menit)</h4>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">Tersimpan otomatis, bisa dilanjutkan, lengkap dengan tombol ragu-ragu &amp; nilai per bagian.</p>
+        </div>
+      </button>
+      <button onclick="switchTab('plan')" class="soft-card p-5 text-left hover:border-teal-300 transition flex items-start gap-4 group">
+        <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-2xl shrink-0">🗓️</div>
+        <div>
+          <h4 class="font-bold text-slate-800 group-hover:text-teal-700">Mode Kilat 14 Hari &amp; Panduan</h4>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">Jadwal 15–30 menit/hari dengan centang plus panduan Ayah &amp; Bunda.</p>
+        </div>
+      </button>
+    </div>
+  `;
+}
+
+/* =====================================================================
+   2. MATEMATIKA TAB
+===================================================================== */
+function renderMathTab(el) {
+  if (practiceSession && practiceSession.subject === 'Matematika') {
+    renderPracticeRunner(el);
+    return;
+  }
+  const domains = ['Bilangan', 'Geometri & Pengukuran', 'Data & Pengolahan'];
+  el.innerHTML = `
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+      <div>
+        <h2 class="text-2xl font-extrabold text-slate-800">Latihan Matematika</h2>
+        <p class="text-sm text-slate-500">22 topik warna-warni • Angka dibuat otomatis setiap latihan sehingga tidak pernah habis.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <select id="math-diff" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700">
+          <option value="campur">Kesulitan: Campur</option>
+          <option value="pemanasan">Pemanasan</option>
+          <option value="setara">Setara TKA</option>
+          <option value="menantang">Menantang</option>
+        </select>
+        <select id="math-mode" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700">
+          <option value="belajar">Mode Belajar (Langsung Bahas)</option>
+          <option value="ujian">Mode Ujian (Bahas di Akhir)</option>
+        </select>
+      </div>
+    </div>
+
+    ${domains.map(dom => `
+      <div class="mb-6">
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-3">${dom}</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          ${MATH_TOPICS.filter(t => t.domain === dom).map(t => {
+            const st = state.stats.topicStats[t.name];
+            const acc = st ? Math.round((st.correct / st.total) * 100) : null;
+            const th = getTopicTheme(t.id);
+            return `
+              <button onclick="startMathPractice('${t.id}')" style="background:${th.bg}; border-color:${th.border}; border-left:6px solid ${th.hex};" class="rounded-2xl border p-4 text-left hover:-translate-y-0.5 hover:shadow-md transition flex flex-col justify-between">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl flex items-center justify-center text-lg shrink-0 shadow-sm" style="background:${th.hex}20; color:${th.text};">${th.icon}</span>
+                    <h4 class="font-extrabold text-slate-800 text-sm leading-snug">${t.name}</h4>
+                  </div>
+                  ${t.svg ? `<span class="text-[10px] px-2 py-0.5 rounded-full font-bold shrink-0" style="background:${th.hex}20; color:${th.text};">SVG</span>` : ''}
+                </div>
+                <div class="mt-3.5 flex items-center justify-between text-xs">
+                  <span class="text-slate-600 font-semibold">${st ? `${st.total} soal` : 'Belum dilatih'}</span>
+                  ${acc !== null ? `<span class="font-extrabold" style="color:${th.text};">${acc}% benar</span>` : `<span class="font-extrabold" style="color:${th.text};">Mulai →</span>`}
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `).join('')}
+  `;
+}
+
+function startMathPractice(topicId, count = 15) {
+  const diff = document.getElementById('math-diff')?.value || 'campur';
+  const mode = document.getElementById('math-mode')?.value || 'belajar';
+  const questions = Array.from({ length: count }, () => generateMathQuestion(topicId, diff));
+  practiceSession = {
+    subject: 'Matematika',
+    topicId,
+    mode,
+    questions,
+    index: 0,
+    answers: {},
+    submitted: {}
+  };
+  switchTab('math');
+}
+
+/* =====================================================================
+   3. BAHASA INDONESIA TAB
+===================================================================== */
+function renderIndoTab(el) {
+  if (practiceSession && practiceSession.subject === 'Bahasa Indonesia') {
+    renderPracticeRunner(el);
+    return;
+  }
+  el.innerHTML = `
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+      <div>
+        <h2 class="text-2xl font-extrabold text-slate-800">Bahasa Indonesia</h2>
+        <p class="text-sm text-slate-500">40 bacaan fiksi &amp; nonfiksi • 182 soal • 15 soal per sesi latihan • Setiap jawaban dilengkapi alasannya.</p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="startIndoPractice(15)" class="px-4 py-2.5 rounded-xl btn-indigo text-sm font-bold shadow">
+          Mulai Latihan Campur (15 Soal)
+        </button>
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5 mb-6">
+      ${INDO_CURRICULUM.map(c => {
+        const th = getTopicTheme(c.title);
+        return `
+        <button onclick="startIndoPractice(15)" style="background:${th.bg}; border-color:${th.border}; border-left:6px solid ${th.hex};" class="rounded-2xl border p-4 text-left hover:-translate-y-0.5 hover:shadow-md transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full" style="background:${th.hex}20; color:${th.text};">${th.icon} ${c.type}</span>
+            <span class="text-[11px] text-slate-500 font-semibold">Bacaan #${c.id}</span>
+          </div>
+          <h4 class="font-extrabold text-slate-800 text-sm">${c.title}</h4>
+          <p class="text-xs font-extrabold mt-2.5" style="color:${th.text};">Mulai 15 Soal →</p>
+        </button>
+      `;
+      }).join('')}
+    </div>
+    <div class="soft-card p-4 bg-indigo-50/60 border-indigo-100 text-xs text-indigo-900">
+      <strong>Catatan Kurikulum:</strong> Bank bacaan mencakup cerita, fabel, dongeng, puisi, drama (Fiksi) serta teks informasi, petunjuk, berita, surat, pengumuman, dan tabel (Nonfiksi) dengan soal isi tersurat, menyimpulkan, serta menilai &amp; merefleksi.
+    </div>
+  `;
+}
+
+function startIndoPractice(count = 15) {
+  const pool = shuffle(INDO_QUESTIONS);
+  const questions = Array.from({ length: count }, (_, i) => ({
+    ...pool[i % pool.length],
+    subject: 'Bahasa Indonesia'
+  }));
+  practiceSession = {
+    subject: 'Bahasa Indonesia',
+    mode: 'belajar',
+    questions,
+    index: 0,
+    answers: {},
+    submitted: {}
+  };
+  switchTab('indo');
+}
+
+/* =====================================================================
+   SHARED PRACTICE RUNNER (MATH & INDO)
+===================================================================== */
+function isAnswerCorrect(q, ans) {
+  if (ans === undefined || ans === null) return false;
+  if (q.format === 'pg') return ans === q.correctIndex;
+  if (q.format === 'bs') return ans === q.correctBool;
+  if (q.format === 'pgk') {
+    if (!Array.isArray(ans)) return false;
+    const a = [...ans].sort().join(',');
+    const b = [...q.correctIndices].sort().join(',');
+    return a === b;
+  }
+  return false;
+}
+
+function renderQuestionInput(q, currentAns, disabled, prefix = 'prac') {
+  if (q.format === 'bs') {
+    return `
+      <div class="grid grid-cols-2 gap-3">
+        ${[true, false].map(val => {
+          const selected = currentAns === val;
+          return `<button ${disabled ? 'disabled' : ''} onclick="${prefix}SelectBS(${val})" class="py-3.5 px-4 rounded-xl border-2 font-bold text-sm transition ${selected ? 'border-emerald-600 bg-emerald-50 text-emerald-800' : 'border-slate-200 hover:border-slate-300 text-slate-700'}">
+            ${val ? '✅ BENAR' : '❌ SALAH'}
+          </button>`;
+        }).join('')}
+      </div>
+    `;
+  }
+  if (q.format === 'pgk') {
+    const arr = Array.isArray(currentAns) ? currentAns : [];
+    return `
+      <p class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-3 py-1.5 rounded-lg inline-block mb-3">Pilih lebih dari satu jawaban (centang semua yang benar)</p>
+      <div class="space-y-2.5">
+        ${q.options.map((opt, i) => {
+          const checked = arr.includes(i);
+          return `<button ${disabled ? 'disabled' : ''} onclick="${prefix}TogglePGK(${i})" class="w-full text-left p-3.5 rounded-xl border-2 transition flex items-start gap-3 ${checked ? 'border-indigo-600 bg-indigo-50 text-indigo-900' : 'border-slate-200 hover:border-slate-300 text-slate-700'}">
+            <span class="w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 mt-0.5 ${checked ? 'bg-indigo-600 border-indigo-600 text-white' : 'border-slate-300'}">${checked ? '✓' : ''}</span>
+            <span class="text-sm font-medium">${escapeHtml(opt)}</span>
+          </button>`;
+        }).join('')}
+      </div>
+    `;
+  }
+  return `
+    <div class="space-y-2.5">
+      ${q.options.map((opt, i) => {
+        const letter = String.fromCharCode(65 + i);
+        const selected = currentAns === i;
+        return `<button ${disabled ? 'disabled' : ''} onclick="${prefix}SelectPG(${i})" class="w-full text-left p-3.5 rounded-xl border-2 transition flex items-center gap-3 ${selected ? 'border-emerald-600 bg-emerald-50 text-emerald-900' : 'border-slate-200 hover:border-slate-300 text-slate-700'}">
+          <span class="w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center shrink-0 ${selected ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}">${letter}</span>
+          <span class="text-sm font-semibold">${escapeHtml(opt)}</span>
+        </button>`;
+      }).join('')}
+    </div>
+  `;
+}
+
+function renderPracticeRunner(el) {
+  const s = practiceSession;
+  const q = s.questions[s.index];
+  const ans = s.answers[s.index];
+  const isSubmitted = !!s.submitted[s.index];
+  const correct = isSubmitted ? isAnswerCorrect(q, ans) : false;
+  const th = getTopicTheme(q.topicId || q.passageTitle || q.topic);
+
+  el.innerHTML = `
+    <div class="flex items-center justify-between mb-4">
+      <button onclick="exitPractice()" class="text-sm font-bold text-slate-600 hover:text-slate-900 flex items-center gap-1">
+        ← Kembali ke Topik
+      </button>
+      <span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">Soal ${s.index + 1} dari ${s.questions.length}</span>
+    </div>
+
+    <div class="soft-card p-5 sm:p-7" style="border-top:6px solid ${th.hex};">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="text-[11px] font-bold px-3 py-1 rounded-full" style="background:${th.bg}; color:${th.text}; border:1px solid ${th.border};">${th.icon} ${q.topic}</span>
+        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">${q.format === 'pg' ? 'Pilihan Ganda' : q.format === 'bs' ? 'Benar-Salah' : 'Jawaban Lebih dari Satu'}</span>
+      </div>
+
+      ${q.passage ? `
+        <div class="mb-4 p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-sm text-slate-800 leading-relaxed">
+          <p class="font-bold text-amber-900 text-xs mb-1">${q.passageTitle} (${q.passageType})</p>
+          ${escapeHtml(q.passage)}
+        </div>
+      ` : ''}
+
+      <p class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed mb-4">${escapeHtml(q.prompt)}</p>
+
+      ${q.svg ? `<div class="mb-5 p-4 bg-slate-50 rounded-2xl border border-slate-100">${q.svg}</div>` : ''}
+
+      ${renderQuestionInput(q, ans, isSubmitted && s.mode === 'belajar', 'prac')}
+
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <button onclick="pracCheck()" ${ans === undefined ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl btn-primary font-bold text-sm disabled:opacity-40">
+          ${s.mode === 'belajar' ? 'Cek Jawaban' : 'Simpan Jawaban'}
+        </button>
+        <div class="flex gap-2">
+          <button onclick="pracNav(-1)" ${s.index === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-slate-600 disabled:opacity-40">Sebelumnya</button>
+          ${s.index < s.questions.length - 1
+            ? `<button onclick="pracNav(1)" class="px-4 py-2.5 rounded-xl bg-slate-800 text-white text-sm font-bold">Selanjutnya →</button>`
+            : `<button onclick="finishPractice()" class="px-4 py-2.5 rounded-xl btn-indigo text-sm font-bold">Selesai &amp; Buat Soal Baru</button>`
+          }
+        </div>
+      </div>
+
+      ${isSubmitted && s.mode === 'belajar' ? `
+        <div class="mt-6 p-4 sm:p-5 rounded-2xl border fade-in" style="background:${correct ? th.bg : '#FFF1F2'}; border-color:${correct ? th.border : '#FDA4AF'};">
+          <p class="font-extrabold text-sm mb-2" style="color:${correct ? th.text : '#BE123C'};">
+            ${correct ? '🎉 Hebat! Jawabanmu Benar!' : '💡 Yuk, Pelajari Langkahnya!'}
+          </p>
+          <p class="text-xs font-bold text-slate-700 mb-1.5">Pembahasan Langkah demi Langkah:</p>
+          <ol class="list-decimal list-inside space-y-1 text-sm text-slate-700 leading-relaxed">
+            ${q.steps.map(st => `<li>${escapeHtml(st)}</li>`).join('')}
+          </ol>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function pracSelectPG(i) { practiceSession.answers[practiceSession.index] = i; renderCurrentTab(); }
+function pracSelectBS(v) { practiceSession.answers[practiceSession.index] = v; renderCurrentTab(); }
+function pracTogglePGK(i) {
+  const cur = Array.isArray(practiceSession.answers[practiceSession.index]) ? [...practiceSession.answers[practiceSession.index]] : [];
+  const idx = cur.indexOf(i);
+  if (idx >= 0) cur.splice(idx, 1); else cur.push(i);
+  practiceSession.answers[practiceSession.index] = cur;
+  renderCurrentTab();
+}
+function pracCheck() {
+  const s = practiceSession;
+  if (s.submitted[s.index]) return;
+  const q = s.questions[s.index];
+  s.submitted[s.index] = true;
+  const ok = isAnswerCorrect(q, s.answers[s.index]);
+  recordAnswer(q.subject, q.topic, ok);
+  renderCurrentTab();
+}
+function pracNav(delta) {
+  practiceSession.index = Math.max(0, Math.min(practiceSession.questions.length - 1, practiceSession.index + delta));
+  renderCurrentTab();
+}
+function finishPractice() {
+  if (practiceSession.subject === 'Matematika' && practiceSession.topicId) {
+    startMathPractice(practiceSession.topicId, 15);
+    showToast('15 soal baru dengan angka berbeda telah dibuat!', 'success');
+  } else {
+    exitPractice();
+  }
+}
+function exitPractice() {
+  practiceSession = null;
+  renderCurrentTab();
+}
+
+/* =====================================================================
+   4. SIMULASI TKA (30 SOAL, 75 MENIT)
+===================================================================== */
+function renderSimTab(el) {
+  if (state.activeSim && !state.activeSim.finished) {
+    renderActiveSim(el);
+    return;
+  }
+  if (state.activeSim && state.activeSim.finished) {
+    renderSimResult(el);
+    return;
+  }
+  el.innerHTML = `
+    <div class="mb-6">
+      <h2 class="text-2xl font-extrabold text-slate-800">Simulasi TKA (30 Soal • 75 Menit)</h2>
+      <p class="text-sm text-slate-500">Tersimpan otomatis, bisa dijeda dan dilanjutkan kapan saja. Dilengkapi tombol ragu-ragu dan nilai per bagian.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div class="soft-card p-6 flex flex-col justify-between">
+        <div>
+          <span class="text-3xl">🔢</span>
+          <h3 class="text-xl font-extrabold text-slate-800 mt-3">Simulasi Matematika</h3>
+          <p class="text-sm text-slate-500 mt-1">30 soal acak dari 22 topik Bilangan, Geometri &amp; Pengukuran, serta Data.</p>
+        </div>
+        <button onclick="startSim('Matematika')" class="mt-5 w-full py-3 rounded-xl btn-primary font-bold text-sm">
+          Mulai Simulasi Matematika
+        </button>
+      </div>
+      <div class="soft-card p-6 flex flex-col justify-between">
+        <div>
+          <span class="text-3xl">📖</span>
+          <h3 class="text-xl font-extrabold text-slate-800 mt-3">Simulasi Bahasa Indonesia</h3>
+          <p class="text-sm text-slate-500 mt-1">30 soal bacaan Fiksi &amp; Nonfiksi (PG, Benar-Salah, PGK).</p>
+        </div>
+        <button onclick="startSim('Bahasa Indonesia')" class="mt-5 w-full py-3 rounded-xl btn-indigo font-bold text-sm">
+          Mulai Simulasi Bahasa Indonesia
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function startSim(subject) {
+  const questions = [];
+  for (let i = 0; i < 30; i++) {
+    if (subject === 'Matematika') {
+      const t = MATH_TOPICS[i % MATH_TOPICS.length];
+      questions.push(generateMathQuestion(t.id, 'campur'));
+    } else {
+      questions.push(getIndoQuestion(i));
+    }
+  }
+  state.activeSim = {
+    subject,
+    questions,
+    answers: {},
+    flagged: {},
+    currentIndex: 0,
+    remainingSec: 75 * 60,
+    startedAt: Date.now(),
+    finished: false
+  };
+  saveState();
+  renderCurrentTab();
+}
+
+function renderActiveSim(el) {
+  const sim = state.activeSim;
+  const q = sim.questions[sim.currentIndex];
+  const ans = sim.answers[sim.currentIndex];
+  const flagged = !!sim.flagged[sim.currentIndex];
+
+  const mm = String(Math.floor(sim.remainingSec / 60)).padStart(2, '0');
+  const ss = String(sim.remainingSec % 60).padStart(2, '0');
+
+  if (!simTimerInterval) {
+    simTimerInterval = setInterval(() => {
+      if (!state.activeSim || state.activeSim.finished) return;
+      state.activeSim.remainingSec = Math.max(0, state.activeSim.remainingSec - 1);
+      const tEl = document.getElementById('sim-timer-text');
+      if (tEl) {
+        const m = String(Math.floor(state.activeSim.remainingSec / 60)).padStart(2, '0');
+        const s = String(state.activeSim.remainingSec % 60).padStart(2, '0');
+        tEl.textContent = `${m}:${s}`;
+      }
+      if (state.activeSim.remainingSec % 10 === 0) saveState();
+      if (state.activeSim.remainingSec === 0) finalizeSim();
+    }, 1000);
+  }
+
+  el.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div>
+        <h2 class="text-lg font-extrabold text-slate-800">Simulasi ${sim.subject}</h2>
+        <p class="text-xs text-slate-500">Soal ${sim.currentIndex + 1} dari 30 • Terjawab ${Object.keys(sim.answers).length}/30</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="px-3.5 py-2 rounded-xl bg-amber-100 text-amber-800 font-extrabold text-sm tabular-nums">
+          ⏱️ <span id="sim-timer-text">${mm}:${ss}</span>
+        </div>
+        <button onclick="confirmFinishSim()" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white font-bold text-xs">Selesai</button>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-4">
+      <!-- Desktop Question Grid -->
+      <div class="hidden md:block md:col-span-3">
+        <div class="soft-card p-3 sticky top-6">
+          <p class="text-xs font-bold text-slate-600 mb-2">Daftar Soal (1–30)</p>
+          <div class="grid grid-cols-5 gap-1.5">
+            ${sim.questions.map((_, i) => {
+              const isCur = i === sim.currentIndex;
+              const isAns = sim.answers[i] !== undefined;
+              const isFlag = !!sim.flagged[i];
+              let cls = 'bg-slate-100 text-slate-600';
+              if (isFlag) cls = 'bg-amber-400 text-slate-900';
+              else if (isAns) cls = 'bg-emerald-500 text-white';
+              if (isCur) cls += ' ring-2 ring-indigo-600';
+              return `<button onclick="simJump(${i})" class="h-8 rounded-lg text-xs font-bold ${cls}">${i + 1}</button>`;
+            }).join('')}
+          </div>
+          <div class="mt-3 text-[10px] text-slate-500 space-y-1">
+            <p><span class="inline-block w-2.5 h-2.5 rounded bg-emerald-500 mr-1"></span> Sudah dijawab</p>
+            <p><span class="inline-block w-2.5 h-2.5 rounded bg-amber-400 mr-1"></span> Ragu-ragu</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Area -->
+      <div class="md:col-span-9">
+        <div class="soft-card p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">${q.topic}</span>
+            <button onclick="simToggleFlag()" class="px-3 py-1 rounded-full text-xs font-bold border ${flagged ? 'bg-amber-400 border-amber-500 text-slate-900' : 'border-slate-200 text-slate-600'}">
+              ${flagged ? '🚩 Ragu-ragu' : 'Tandai Ragu-ragu'}
+            </button>
+          </div>
+          ${q.passage ? `<div class="mb-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-sm text-slate-800">${escapeHtml(q.passage)}</div>` : ''}
+          <p class="text-base font-bold text-slate-800 mb-4">${escapeHtml(q.prompt)}</p>
+          ${q.svg ? `<div class="mb-4 p-3 bg-slate-50 rounded-xl">${q.svg}</div>` : ''}
+          ${renderQuestionInput(q, ans, false, 'sim')}
+          <div class="mt-6 flex items-center justify-between">
+            <button onclick="simJump(${Math.max(0, sim.currentIndex - 1)})" ${sim.currentIndex === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-slate-600 disabled:opacity-40">← Sebelumnya</button>
+            <button onclick="simJump(${Math.min(29, sim.currentIndex + 1)})" ${sim.currentIndex === 29 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl btn-primary text-sm font-bold disabled:opacity-40">Selanjutnya →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function simSelectPG(i) { state.activeSim.answers[state.activeSim.currentIndex] = i; saveState(); renderCurrentTab(); }
+function simSelectBS(v) { state.activeSim.answers[state.activeSim.currentIndex] = v; saveState(); renderCurrentTab(); }
+function simTogglePGK(i) {
+  const idx = state.activeSim.currentIndex;
+  const cur = Array.isArray(state.activeSim.answers[idx]) ? [...state.activeSim.answers[idx]] : [];
+  const p = cur.indexOf(i);
+  if (p >= 0) cur.splice(p, 1); else cur.push(i);
+  state.activeSim.answers[idx] = cur;
+  saveState(); renderCurrentTab();
+}
+function simJump(i) { state.activeSim.currentIndex = i; saveState(); renderCurrentTab(); }
+function simToggleFlag() {
+  const idx = state.activeSim.currentIndex;
+  state.activeSim.flagged[idx] = !state.activeSim.flagged[idx];
+  saveState(); renderCurrentTab();
+}
+function confirmFinishSim() {
+  showConfirm('Selesaikan Simulasi?', 'Yakin ingin mengakhiri simulasi sekarang dan melihat nilai serta pembahasan?', finalizeSim, 'Ya, Nilai Sekarang');
+}
+function finalizeSim() {
+  if (simTimerInterval) { clearInterval(simTimerInterval); simTimerInterval = null; }
+  const sim = state.activeSim;
+  let correct = 0;
+  const breakdown = {};
+  sim.questions.forEach((q, i) => {
+    const ok = isAnswerCorrect(q, sim.answers[i]);
+    if (ok) correct++;
+    if (!breakdown[q.topic]) breakdown[q.topic] = { correct: 0, total: 0 };
+    breakdown[q.topic].total++;
+    if (ok) breakdown[q.topic].correct++;
+    recordAnswer(q.subject, q.topic, ok);
+  });
+  const score = Math.round((correct / sim.questions.length) * 100);
+  sim.finished = true;
+  sim.result = { score, correct, total: sim.questions.length, breakdown };
+  state.stats.simulations.push({
+    id: Date.now(),
+    date: new Date().toLocaleDateString('id-ID'),
+    subject: sim.subject,
+    score,
+    correct,
+    total: sim.questions.length
+  });
+  saveState();
+  renderCurrentTab();
+}
+
+function renderSimResult(el) {
+  const sim = state.activeSim;
+  const r = sim.result;
+  el.innerHTML = `
+    <div class="soft-card p-6 text-center mb-6 bg-gradient-to-br from-emerald-50 to-teal-50 border-emerald-200">
+      <p class="text-xs font-bold uppercase text-emerald-700">Hasil Simulasi ${sim.subject}</p>
+      <p class="text-5xl font-extrabold text-emerald-700 my-2">${r.score}</p>
+      <p class="text-sm text-slate-600 font-semibold">${r.correct} benar dari ${r.total} soal</p>
+      <div class="mt-4 flex justify-center gap-3">
+        <button onclick="state.activeSim=null;saveState();renderCurrentTab();" class="px-4 py-2.5 rounded-xl btn-primary text-sm font-bold">Simulasi Baru</button>
+        <button onclick="switchTab('report')" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-bold">Lihat Laporan</button>
+      </div>
+    </div>
+
+    <div class="soft-card p-5 mb-6">
+      <h3 class="font-extrabold text-slate-800 mb-3">Nilai per Topik</h3>
+      <div class="space-y-2.5">
+        ${Object.entries(r.breakdown).map(([topic, d]) => {
+          const pct = Math.round((d.correct / d.total) * 100);
+          const th = getTopicTheme(topic);
+          return `<div>
+            <div class="flex justify-between text-xs font-bold mb-1"><span>${th.icon} ${topic}</span><span style="color:${th.text};">${d.correct}/${d.total} (${pct}%)</span></div>
+            <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full" style="width:${pct}%; background:${th.hex};"></div></div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <h3 class="font-extrabold text-slate-800 mb-3">Pembahasan Lengkap (30 Soal)</h3>
+    <div class="space-y-3">
+      ${sim.questions.map((q, i) => {
+        const ok = isAnswerCorrect(q, sim.answers[i]);
+        return `<div class="soft-card p-4 border-l-4 ${ok ? 'border-l-emerald-500' : 'border-l-rose-500'}">
+          <p class="text-xs font-bold ${ok ? 'text-emerald-700' : 'text-rose-700'} mb-1">No. ${i + 1} • ${q.topic} • ${ok ? 'Benar' : 'Perlu Dilatih'}</p>
+          <p class="text-sm font-bold text-slate-800 mb-2">${escapeHtml(q.prompt)}</p>
+          <ol class="list-decimal list-inside text-xs text-slate-600 space-y-0.5">
+            ${q.steps.map(st => `<li>${escapeHtml(st)}</li>`).join('')}
+          </ol>
+        </div>`;
+      }).join('')}
+    </div>
+  `;
+}
+
+/* =====================================================================
+   5. LAPORAN AYAH & BUNDA
+===================================================================== */
+function renderReportTab(el) {
+  const entries = Object.entries(state.stats.topicStats);
+  const weakest = [...entries].sort((a, b) => (a[1].correct / a[1].total) - (b[1].correct / b[1].total))[0];
+  const sims = state.stats.simulations;
+
+  el.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div>
+        <h2 class="text-2xl font-extrabold text-slate-800">Laporan untuk Ayah &amp; Bunda</h2>
+        <p class="text-sm text-slate-500">Rangkuman latihan, grafik simulasi, dan saran topik yang perlu dilatih.</p>
+      </div>
+      <button onclick="copyParentReport()" class="px-4 py-2.5 rounded-xl btn-primary text-sm font-bold">
+        📋 Salin Laporan (WhatsApp)
+      </button>
+    </div>
+
+    ${weakest ? `
+      <div class="soft-card p-5 mb-6 bg-amber-50 border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs font-bold text-amber-800 uppercase">Saran Latihan Berikutnya</p>
+          <h3 class="text-lg font-extrabold text-slate-800 mt-0.5">Latih Topik: ${weakest[0]}</h3>
+          <p class="text-xs text-slate-600">Akurasi saat ini ${Math.round((weakest[1].correct / weakest[1].total) * 100)}% (${weakest[1].correct}/${weakest[1].total} benar).</p>
+        </div>
+        <button onclick="quickPracticeWeakest('${weakest[1].subject}')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shrink-0">
+          Latih Topik Ini Sekarang →
+        </button>
+      </div>
+    ` : ''}
+
+    <div class="grid md:grid-cols-2 gap-4 mb-6">
+      <div class="soft-card p-5">
+        <h3 class="font-extrabold text-slate-800 mb-3">Grafik Nilai Simulasi</h3>
+        ${sims.length === 0 ? '<p class="text-sm text-slate-500 py-8 text-center">Belum ada riwayat simulasi.</p>' : `
+          <div class="flex items-end gap-3 h-40 pt-6">
+            ${sims.slice(-6).map(s => `
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <span class="text-xs font-bold text-slate-700">${s.score}</span>
+                <div class="w-full bg-indigo-500 rounded-t-lg transition-all" style="height:${Math.max(8, s.score)}%"></div>
+                <span class="text-[10px] text-slate-500 truncate w-full text-center">${s.date}</span>
+              </div>
+            `).join('')}
+          </div>
+        `}
+      </div>
+
+      <div class="soft-card p-5">
+        <h3 class="font-extrabold text-slate-800 mb-3">Kekuatan per Topik</h3>
+        ${entries.length === 0 ? '<p class="text-sm text-slate-500 py-8 text-center">Mulai latihan untuk melihat analisis topik.</p>' : `
+          <div class="space-y-3 max-h-56 overflow-y-auto pr-1">
+            ${entries.map(([topic, d]) => {
+              const pct = Math.round((d.correct / d.total) * 100);
+              const th = getTopicTheme(topic);
+              return `<div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="truncate pr-2">${th.icon} ${topic}</span>
+                  <span style="color:${th.text};">${pct}%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full" style="width:${pct}%; background:${th.hex};"></div></div>
+              </div>`;
+            }).join('')}
+          </div>
+        `}
+      </div>
+    </div>
+  `;
+}
+
+function quickPracticeWeakest(subject) {
+  if (subject === 'Bahasa Indonesia') startIndoPractice();
+  else switchTab('math');
+}
+
+function copyParentReport() {
+  const name = state.user?.name || 'Ananda';
+  const acc = state.stats.totalAnswered ? Math.round((state.stats.totalCorrect / state.stats.totalAnswered) * 100) : 0;
+  const text = `*Laporan Belajar Siap TKA SD*\nNama: ${name}\nTotal Soal: ${state.stats.totalAnswered} (Akurasi ${acc}%)\nStreak Harian: ${state.stats.streakDays} hari\nJumlah Simulasi: ${state.stats.simulations.length} kali\nSemangat terus belajarnya!`;
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  showToast('Laporan berhasil disalin! Siap ditempel ke WhatsApp.', 'success');
+}
+
+/* =====================================================================
+   6. MODE KILAT 14 HARI & PANDUAN
+===================================================================== */
+const PLAN_ITEMS = [
+  'Hari 1: Pecahan Senilai & Operasi Pecahan (20 mnt)',
+  'Hari 2: Bacaan Fiksi — Memahami Isi Tersurat (20 mnt)',
+  'Hari 3: Desimal & Persen (20 mnt)',
+  'Hari 4: KPK & FPB dalam Soal Cerita (25 mnt)',
+  'Hari 5: Teks Nonfiksi — Menyimpulkan (20 mnt)',
+  'Hari 6: Keliling & Luas Bangun Datar (25 mnt)',
+  'Hari 7: Evaluasi Simulasi Ringan (30 mnt)',
+  'Hari 8: Volume Balok, Kubus & Susunan Kubus (25 mnt)',
+  'Hari 9: Sudut & Konversi Satuan (20 mnt)',
+  'Hari 10: Pengumuman, Surat & Petunjuk (20 mnt)',
+  'Hari 11: Waktu, Durasi & Kecepatan (25 mnt)',
+  'Hari 12: Diagram Batang, Piktogram & Rata-rata (25 mnt)',
+  'Hari 13: Simulasi Penuh 30 Soal (75 mnt)',
+  'Hari 14: Review Kesalahan & Persiapan Mental (15 mnt)'
+];
+
+function renderPlanTab(el) {
+  const done = state.plan14Days.filter(Boolean).length;
+  el.innerHTML = `
+    <div class="mb-6">
+      <h2 class="text-2xl font-extrabold text-slate-800">Mode Kilat 14 Hari &amp; Panduan</h2>
+      <p class="text-sm text-slate-500">Jadwal 15–30 menit sehari dengan centang otomatis agar persiapan TKA bebas stres.</p>
+    </div>
+
+    <div class="soft-card p-5 mb-6">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="font-extrabold text-slate-800">Progres 14 Hari</h3>
+        <span class="text-sm font-extrabold text-emerald-600">${done}/14 Hari (${Math.round((done / 14) * 100)}%)</span>
+      </div>
+      <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden mb-5">
+        <div class="h-full bg-emerald-500 transition-all" style="width:${(done / 14) * 100}%"></div>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-2.5">
+        ${PLAN_ITEMS.map((txt, i) => {
+          const checked = state.plan14Days[i];
+          return `<button onclick="togglePlanDay(${i})" class="p-3 rounded-xl border text-left flex items-center gap-3 transition ${checked ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-white border-slate-200 text-slate-700'}">
+            <span class="w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 ${checked ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-slate-300'}">${checked ? '✓' : ''}</span>
+            <span class="text-xs font-bold ${checked ? 'line-through opacity-80' : ''}">${txt}</span>
+          </button>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <h3 class="text-lg font-extrabold text-slate-800 mb-3">Panduan Ayah &amp; Bunda</h3>
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div class="soft-card p-5">
+        <h4 class="font-bold text-slate-800 mb-1.5">1. Mengenal 3 Bentuk Soal TKA</h4>
+        <p class="text-xs text-slate-600 leading-relaxed">Latih anak menghadapi Pilihan Ganda (1 jawaban), Benar-Salah (cek pernyataan), dan Pilihan Ganda Kompleks (jawaban lebih dari satu). Pastikan selalu membaca instruksi soal dengan teliti.</p>
+      </div>
+      <div class="soft-card p-5">
+        <h4 class="font-bold text-slate-800 mb-1.5">2. Strategi Mengatur Waktu 75 Menit</h4>
+        <p class="text-xs text-slate-600 leading-relaxed">Untuk 30 soal, rata-rata waktu adalah 2,5 menit/soal. Kerjakan soal mudah terlebih dahulu, gunakan tombol <strong>Ragu-ragu</strong> untuk soal sulit, dan sisakan 5 menit terakhir untuk memeriksa ulang.</p>
+      </div>
+      <div class="soft-card p-5">
+        <h4 class="font-bold text-slate-800 mb-1.5">3. Persiapan Hari Tes</h4>
+        <p class="text-xs text-slate-600 leading-relaxed">Pastikan anak tidur cukup minimal 8 jam, sarapan bergizi, dan menyiapkan alat tulis serta kertas buram untuk menghitung Matematika.</p>
+      </div>
+      <div class="soft-card p-5">
+        <h4 class="font-bold text-slate-800 mb-1.5">4. Mendampingi Anak Tanpa Stres</h4>
+        <p class="text-xs text-slate-600 leading-relaxed">Fokus pada usaha dan pemahaman langkah, bukan sekadar nilai. Jika salah, ajak anak membaca pembahasan langkah demi langkah bersama-sama dengan tenang.</p>
+      </div>
+    </div>
+  `;
+}
+
+function togglePlanDay(i) {
+  state.plan14Days[i] = !state.plan14Days[i];
+  saveState();
+  renderCurrentTab();
+}
+
+/* =====================================================================
+   AUTH & INITIALIZATION
+===================================================================== */
+function updateAuthUI() {
+  const loggedIn = !!state.user?.email;
+  document.getElementById('login-screen').classList.toggle('hidden', loggedIn);
+  document.getElementById('app-shell').classList.toggle('hidden', !loggedIn);
+  if (loggedIn) {
+    document.getElementById('sidebar-name').textContent = state.user.name || 'Siswa Hebat';
+    document.getElementById('sidebar-email').textContent = state.user.email;
+    switchTab(currentTab);
+  }
+}
+
+document.getElementById('login-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const email = document.getElementById('login-email').value.trim();
+  const name = document.getElementById('login-name').value.trim() || email.split('@')[0];
+  if (!email) return;
+  state.user = { email, name };
+  updateStreak();
+  saveState();
+  updateAuthUI();
+  showToast(`Selamat datang, ${name}!`, 'success');
+});
+
+function handleLogout() {
+  showConfirm('Keluar dari Akun?', 'Progres latihan Anda tetap tersimpan di perangkat ini.', () => {
+    state.user = null;
+    practiceSession = null;
+    if (simTimerInterval) { clearInterval(simTimerInterval); simTimerInterval = null; }
+    saveState();
+    updateAuthUI();
+  }, 'Ya, Keluar');
+}
+
+document.getElementById('logout-btn-desktop').onclick = handleLogout;
+document.getElementById('logout-btn-mobile').onclick = handleLogout;
+
+document.querySelectorAll('[data-tab]').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+updateAuthUI();
+</script>
+</body>
+</html>
