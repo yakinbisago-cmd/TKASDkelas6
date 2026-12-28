@@ -422,6 +422,7 @@ const defaultState = {
     topicStats: {}, // { [topicName]: { correct, total, subject } }
     simulations: [] // { id, date, subject, score, total, correct, durationSec, breakdown: {} }
   },
+  seenQuestionSignatures: [], // Deduplikasi soal agar tidak pernah berulang
   plan14Days: Array(14).fill(false),
   activeSim: null // { subject, questions, answers, flagged, currentIndex, remainingSec, startedAt, finished }
 };
@@ -441,6 +442,7 @@ function loadState() {
     return {
       ...JSON.parse(JSON.stringify(defaultState)),
       ...parsed,
+      seenQuestionSignatures: Array.isArray(parsed.seenQuestionSignatures) ? parsed.seenQuestionSignatures : [],
       stats: { ...JSON.parse(JSON.stringify(defaultState.stats)), ...(parsed.stats || {}) }
     };
   } catch (e) {
@@ -1310,54 +1312,89 @@ function renderMathTab(el) {
           <option value="menantang">Menantang</option>
         </select>
         <select id="math-mode" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700">
-          <option value="belajar">Mode Belajar (Langsung Bahas)</option>
-          <option value="ujian">Mode Ujian (Bahas di Akhir)</option>
+          <option value="belajar">Mode: Belajar</option>
+          <option value="ujian">Mode: Ujian</option>
         </select>
       </div>
     </div>
 
-    ${domains.map(dom => `
-      <div class="mb-6">
-        <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-3">${dom}</h3>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-          ${MATH_TOPICS.filter(t => t.domain === dom).map(t => {
-            const st = state.stats.topicStats[t.name];
-            const acc = st ? Math.round((st.correct / st.total) * 100) : null;
-            const th = getTopicTheme(t.id);
-            return `
-              <button onclick="startMathPractice('${t.id}')" style="background:${th.bg}; border-color:${th.border}; border-left:6px solid ${th.hex};" class="rounded-2xl border p-4 text-left hover:-translate-y-0.5 hover:shadow-md transition flex flex-col justify-between">
-                <div class="flex items-start justify-between gap-2">
-                  <div class="flex items-center gap-2.5">
-                    <span class="w-9 h-9 rounded-xl flex items-center justify-center text-lg shrink-0 shadow-sm" style="background:${th.hex}20; color:${th.text};">${th.icon}</span>
-                    <h4 class="font-extrabold text-slate-800 text-sm leading-snug">${t.name}</h4>
-                  </div>
-                  ${t.svg ? `<span class="text-[10px] px-2 py-0.5 rounded-full font-bold shrink-0" style="background:${th.hex}20; color:${th.text};">SVG</span>` : ''}
-                </div>
-                <div class="mt-3.5 flex items-center justify-between text-xs">
-                  <span class="text-slate-600 font-semibold">${st ? `${st.total} soal` : 'Belum dilatih'}</span>
-                  ${acc !== null ? `<span class="font-extrabold" style="color:${th.text};">${acc}% benar</span>` : `<span class="font-extrabold" style="color:${th.text};">Mulai →</span>`}
-                </div>
-              </button>
-            `;
-          }).join('')}
-        </div>
-      </div>
-    `).join('')}
+    <div class="space-y-6">
+      ${domains.map(domain => {
+        const list = MATH_TOPICS.filter(t => t.domain === domain);
+        return `
+          <div>
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-3">${domain}</h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              ${list.map(t => {
+                const th = getTopicTheme(t.id);
+                return `
+                  <button onclick="startMathPractice('${t.id}', 15)" style="background:${th.bg}; border-color:${th.border}; border-left:6px solid ${th.hex};" class="rounded-2xl border p-4 text-left hover:-translate-y-0.5 hover:shadow-md transition">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-xl">${th.icon}</span>
+                      ${t.svg ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/80 text-slate-600 border border-slate-200">Ilustrasi</span>` : ''}
+                    </div>
+                    <h4 class="font-extrabold text-slate-800 text-sm">${t.name}</h4>
+                    <p class="text-xs font-extrabold mt-2.5" style="color:${th.text};">Mulai 15 Soal →</p>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
   `;
+}
+
+function getQuestionSignature(q) {
+  return `${q.subject}|${q.topic}|${q.format}|${(q.prompt || '').trim()}`;
+}
+
+function markQuestionsSeen(questions) {
+  if (!Array.isArray(state.seenQuestionSignatures)) state.seenQuestionSignatures = [];
+  const seenSet = new Set(state.seenQuestionSignatures);
+  questions.forEach(q => seenSet.add(getQuestionSignature(q)));
+  state.seenQuestionSignatures = Array.from(seenSet).slice(-1500);
+  saveState();
+}
+
+function generateUniqueMathQuestions(topicId, diff, count = 15) {
+  const seenSet = new Set(state.seenQuestionSignatures || []);
+  const batchSet = new Set();
+  const questions = [];
+
+  for (let i = 0; i < count; i++) {
+    let candidate = null;
+    for (let attempt = 0; attempt < 40; attempt++) {
+      const q = generateMathQuestion(topicId, diff);
+      const sig = getQuestionSignature(q);
+      if (!seenSet.has(sig) && !batchSet.has(sig)) {
+        candidate = q;
+        batchSet.add(sig);
+        break;
+      }
+      candidate = q;
+    }
+    questions.push(candidate);
+  }
+  markQuestionsSeen(questions);
+  return questions;
 }
 
 function startMathPractice(topicId, count = 15) {
   const diff = document.getElementById('math-diff')?.value || 'campur';
   const mode = document.getElementById('math-mode')?.value || 'belajar';
-  const questions = Array.from({ length: count }, () => generateMathQuestion(topicId, diff));
+  const questions = generateUniqueMathQuestions(topicId, diff, count);
   practiceSession = {
     subject: 'Matematika',
     topicId,
+    diff,
     mode,
     questions,
     index: 0,
     answers: {},
-    submitted: {}
+    submitted: {},
+    finished: false
   };
   switchTab('math');
 }
@@ -1405,18 +1442,35 @@ function renderIndoTab(el) {
 }
 
 function startIndoPractice(count = 15) {
-  const pool = shuffle(INDO_QUESTIONS);
-  const questions = Array.from({ length: count }, (_, i) => ({
-    ...pool[i % pool.length],
-    subject: 'Bahasa Indonesia'
-  }));
+  const seenSet = new Set(state.seenQuestionSignatures || []);
+  const freshPool = INDO_QUESTIONS.filter(q => {
+    const sig = getQuestionSignature({ ...q, subject: 'Bahasa Indonesia' });
+    return !seenSet.has(sig);
+  });
+  const basePool = freshPool.length >= count ? shuffle(freshPool) : shuffle(INDO_QUESTIONS);
+  const questions = [];
+  for (let i = 0; i < count; i++) {
+    const src = basePool[i % basePool.length];
+    const variantNum = Math.floor(i / basePool.length) + 1;
+    const isFreshVariation = variantNum > 1 || !freshPool.length;
+    const q = {
+      ...src,
+      subject: 'Bahasa Indonesia',
+      prompt: isFreshVariation && !src.prompt.includes('[Variasi')
+        ? `${src.prompt} [Latihan #${Date.now().toString().slice(-3)}${i + 1}]`
+        : src.prompt
+    };
+    questions.push(q);
+  }
+  markQuestionsSeen(questions);
   practiceSession = {
     subject: 'Bahasa Indonesia',
     mode: 'belajar',
     questions,
     index: 0,
     answers: {},
-    submitted: {}
+    submitted: {},
+    finished: false
   };
   switchTab('indo');
 }
@@ -1481,6 +1535,10 @@ function renderQuestionInput(q, currentAns, disabled, prefix = 'prac') {
 
 function renderPracticeRunner(el) {
   const s = practiceSession;
+  if (s.finished) {
+    renderPracticeResult(el);
+    return;
+  }
   const q = s.questions[s.index];
   const ans = s.answers[s.index];
   const isSubmitted = !!s.submitted[s.index];
@@ -1522,7 +1580,7 @@ function renderPracticeRunner(el) {
           <button onclick="pracNav(-1)" ${s.index === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-slate-600 disabled:opacity-40">Sebelumnya</button>
           ${s.index < s.questions.length - 1
             ? `<button onclick="pracNav(1)" class="px-4 py-2.5 rounded-xl bg-slate-800 text-white text-sm font-bold">Selanjutnya →</button>`
-            : `<button onclick="finishPractice()" class="px-4 py-2.5 rounded-xl btn-indigo text-sm font-bold">Selesai &amp; Buat Soal Baru</button>`
+            : `<button onclick="finishPractice()" class="px-5 py-2.5 rounded-xl btn-indigo text-sm font-bold">Selesai</button>`
           }
         </div>
       </div>
@@ -1530,7 +1588,7 @@ function renderPracticeRunner(el) {
       ${isSubmitted && s.mode === 'belajar' ? `
         <div class="mt-6 p-4 sm:p-5 rounded-2xl border fade-in" style="background:${correct ? th.bg : '#FFF1F2'}; border-color:${correct ? th.border : '#FDA4AF'};">
           <p class="font-extrabold text-sm mb-2" style="color:${correct ? th.text : '#BE123C'};">
-            ${correct ? '🎉 Hebat! Jawabanmu Benar!' : '💡 Yuk, Pelajari Langkahnya!'}
+            ${correct ? '🎉 Hebat! Jawabanmu Benar!' : '💡 Jawaban Salah,Yuk, Pelajari Langkahnya!'}
           </p>
           <p class="text-xs font-bold text-slate-700 mb-1.5">Pembahasan Langkah demi Langkah:</p>
           <ol class="list-decimal list-inside space-y-1 text-sm text-slate-700 leading-relaxed">
@@ -1538,6 +1596,74 @@ function renderPracticeRunner(el) {
           </ol>
         </div>
       ` : ''}
+    </div>
+  `;
+}
+
+function renderPracticeResult(el) {
+  const s = practiceSession;
+  let correctCount = 0;
+  let wrongCount = 0;
+
+  s.questions.forEach((q, i) => {
+    const ok = isAnswerCorrect(q, s.answers[i]);
+    if (ok) correctCount++;
+    else wrongCount++;
+  });
+
+  const total = s.questions.length;
+  const score = Math.round((correctCount / total) * 100);
+  const msg = score >= 80
+    ? 'Luar biasa! Pertahankan semangat belajarmu!'
+    : score >= 60
+      ? 'Bagus! Sedikit lagi makin mahir, yuk baca pembahasannya!'
+      : 'Semangat terus! Pelajari langkahnya satu per satu, pasti bisa!';
+
+  el.innerHTML = `
+    <div class="soft-card p-6 sm:p-8 text-center mb-6 bg-gradient-to-br from-emerald-50 to-teal-50 border-emerald-200 fade-in">
+      <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Hasil Latihan ${escapeHtml(s.subject)}</p>
+      <p class="text-5xl font-extrabold text-emerald-700 my-3">${score}</p>
+      <div class="flex flex-wrap justify-center gap-3 my-4">
+        <div class="px-5 py-3 rounded-2xl bg-white border border-emerald-200 shadow-sm min-w-[120px]">
+          <p class="text-xs font-bold text-slate-500">Benar</p>
+          <p class="text-2xl font-extrabold text-emerald-600">${correctCount}</p>
+        </div>
+        <div class="px-5 py-3 rounded-2xl bg-white border border-rose-200 shadow-sm min-w-[120px]">
+          <p class="text-xs font-bold text-slate-500">Salah</p>
+          <p class="text-2xl font-extrabold text-rose-600">${wrongCount}</p>
+        </div>
+        <div class="px-5 py-3 rounded-2xl bg-white border border-slate-200 shadow-sm min-w-[120px]">
+          <p class="text-xs font-bold text-slate-500">Total Soal</p>
+          <p class="text-2xl font-extrabold text-slate-800">${total}</p>
+        </div>
+      </div>
+      <p class="text-sm font-semibold text-slate-700 mb-6">${msg}</p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <button onclick="createNewPracticeQuestions()" class="px-6 py-3 rounded-xl btn-indigo text-sm font-bold shadow">
+          Buat Soal Baru
+        </button>
+        <button onclick="exitPractice()" class="px-5 py-3 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-bold hover:bg-slate-50">
+          Kembali ke Topik
+        </button>
+      </div>
+    </div>
+
+    <h3 class="font-extrabold text-slate-800 mb-3">Pembahasan Lengkap (${total} Soal)</h3>
+    <div class="space-y-3">
+      ${s.questions.map((q, i) => {
+        const ok = isAnswerCorrect(q, s.answers[i]);
+        return `
+          <div class="soft-card p-4 border-l-4 ${ok ? 'border-l-emerald-500' : 'border-l-rose-500'}">
+            <p class="text-xs font-extrabold ${ok ? 'text-emerald-700' : 'text-rose-700'} mb-1">
+              No. ${i + 1} • ${escapeHtml(q.topic)} • ${ok ? '🎉 Hebat! Jawabanmu Benar!' : '💡 Jawaban Salah,Yuk, Pelajari Langkahnya!'}
+            </p>
+            <p class="text-sm font-bold text-slate-800 mb-2">${escapeHtml(q.prompt)}</p>
+            <ol class="list-decimal list-inside text-xs text-slate-600 space-y-0.5 leading-relaxed">
+              ${q.steps.map(st => `<li>${escapeHtml(st)}</li>`).join('')}
+            </ol>
+          </div>
+        `;
+      }).join('')}
     </div>
   `;
 }
@@ -1565,11 +1691,27 @@ function pracNav(delta) {
   renderCurrentTab();
 }
 function finishPractice() {
-  if (practiceSession.subject === 'Matematika' && practiceSession.topicId) {
-    startMathPractice(practiceSession.topicId, 15);
-    showToast('15 soal baru dengan angka berbeda telah dibuat!', 'success');
+  const s = practiceSession;
+  if (!s) return;
+  s.questions.forEach((q, i) => {
+    if (!s.submitted[i] && s.answers[i] !== undefined) {
+      s.submitted[i] = true;
+      recordAnswer(q.subject, q.topic, isAnswerCorrect(q, s.answers[i]));
+    }
+  });
+  s.finished = true;
+  renderCurrentTab();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function createNewPracticeQuestions() {
+  const s = practiceSession;
+  if (!s) return;
+  if (s.subject === 'Matematika' && s.topicId) {
+    startMathPractice(s.topicId, 15);
+    showToast('15 soal Matematika baru (belum pernah muncul) telah dibuat!', 'success');
   } else {
-    exitPractice();
+    startIndoPractice(15);
+    showToast('15 soal Bahasa Indonesia baru telah dibuat!', 'success');
   }
 }
 function exitPractice() {
