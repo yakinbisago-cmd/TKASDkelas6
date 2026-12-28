@@ -132,8 +132,8 @@
 
         <div class="mt-5 pt-5 border-t border-slate-100 text-center">
           <p class="text-xs text-slate-500 leading-relaxed">
-            Terintegrasi akses otomatis email (Lynk.id).<br/>
-            <span class="text-emerald-700 font-semibold">Mode Demo:</span> Email valid mana pun dapat langsung masuk.
+            Akses dilindungi oleh <strong>Firebase</strong>.<br/>
+            Hanya email orang tua yang terdaftar (whitelist) yang dapat masuk.
           </p>
         </div>
       </div>
@@ -238,6 +238,174 @@
     </nav>
   </div>
 
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+  import { getFirestore, collection, getDocs, getDoc, doc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+  const appId = typeof __app_id !== 'undefined' ? __app_id : 'siap-tka-sd';
+  const firebaseConfig = typeof __firebase_config !== 'undefined'
+    ? JSON.parse(__firebase_config)
+    : {
+        apiKey: "AIzaSyCztnEnv5winvsyeGtZJyMG4GprHHBz_H8",
+        authDomain: "tka-sd-kelas-6.firebaseapp.com",
+        projectId: "tka-sd-kelas-6",
+        storageBucket: "tka-sd-kelas-6.firebasestorage.app",
+        messagingSenderId: "33958669756",
+        appId: "1:33958669756:web:e9febc5daa37d94595cfb9",
+        measurementId: "G-XLV74QFDDP"
+      };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  // Pastikan autentikasi Firebase siap sebelum membaca Firestore
+  window.firebaseReady = (async () => {
+    try {
+      if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+        await signInWithCustomToken(auth, __initial_auth_token);
+      } else {
+        await signInAnonymously(auth);
+      }
+    } catch (e) {
+      console.warn('Auth Firebase info:', e.message);
+    }
+  })();
+
+  // Cek apakah email terdaftar di Firestore: koleksi /databse (dokumen pM2WZNzIccbsW5DWoWhM)
+  window.verifyAllowedEmail = async function(email) {
+    const normalized = email.trim().toLowerCase();
+
+    // 1. Cara cepat & bebas error: gunakan Firestore REST API langsung ke dokumen Anda
+    try {
+      const url = `https://firestore.googleapis.com/v1/projects/tka-sd-kelas-6/databases/(default)/documents/databse/pM2WZNzIccbsW5DWoWhM`;
+      const res = await fetch(url);
+      if (res.ok) {
+        const json = await res.json();
+        const fields = json.fields || {};
+        for (const [key, valObj] of Object.entries(fields)) {
+          if (key.trim().toLowerCase() === normalized) {
+            const rawVal = valObj.stringValue ?? valObj.booleanValue ?? valObj.integerValue ?? '';
+            const strVal = String(rawVal).trim().toLowerCase();
+            if (rawVal === true || strVal === 'true' || strVal === '1' || strVal === 'yes' || strVal === 'aktif') {
+              return { email: normalized, name: normalized.split('@')[0] };
+            }
+          }
+        }
+        return null; // Dokumen terbaca, tapi email tidak ada di dalamnya
+      }
+      if (res.status === 403) {
+        throw new Error('Akses Firestore ditolak (403). Pastikan Rules sudah dipublish: allow read: if true;');
+      }
+      if (res.status === 404) {
+        throw new Error('Dokumen /databse/pM2WZNzIccbsW5DWoWhM tidak ditemukan di project tka-sd-kelas-6.');
+      }
+    } catch (restErr) {
+      if (restErr.message && restErr.message.includes('Firestore')) throw restErr;
+      console.warn('REST API fallback ke SDK:', restErr.message);
+    }
+
+    // 2. Fallback ke Firebase SDK jika REST API gagal karena jaringan
+    await window.firebaseReady;
+
+    const matchData = (data, docId = '') => {
+      if (!data) return null;
+      // Format 1: Email disimpan sebagai field 'email' atau Document ID
+      const docEmail = (data.email || docId || '').trim().toLowerCase();
+      if (docEmail === normalized && data.active !== false) {
+        return { email: normalized, name: data.name || normalized.split('@')[0] };
+      }
+      // Format 2: Email disimpan sebagai NAMA FIELD, contoh: { "rauf@gmail.com": "True" }
+      for (const key of Object.keys(data)) {
+        if (key.trim().toLowerCase() === normalized) {
+          const val = data[key];
+          const strVal = String(val).trim().toLowerCase();
+          if (val === true || strVal === 'true' || strVal === '1' || strVal === 'yes' || strVal === 'aktif') {
+            return { email: normalized, name: normalized.split('@')[0] };
+          }
+        }
+      }
+      return null;
+    };
+
+    // 1. Cek langsung dokumen spesifik /databse/pM2WZNzIccbsW5DWoWhM
+    try {
+      const specificDoc = await getDoc(doc(db, 'databse', 'pM2WZNzIccbsW5DWoWhM'));
+      if (specificDoc.exists()) {
+        const hit = matchData(specificDoc.data(), specificDoc.id);
+        if (hit) return hit;
+      } else {
+        console.warn('Dokumen /databse/pM2WZNzIccbsW5DWoWhM tidak ditemukan.');
+      }
+    } catch (e) {
+      if (e.code === 'permission-denied') {
+        console.warn('Firebase Rules menolak akses baca (permission-denied). Pastikan sudah klik Publish di tab Rules Firestore.');
+        throw new Error('Akses database ditolak oleh Firebase Rules. Buka Firebase Console → Firestore → Rules → ubah ke "allow read, write: if true;" lalu klik Publish.');
+      }
+      console.error('Gagal membaca /databse/pM2WZNzIccbsW5DWoWhM:', e.code, e.message);
+      throw new Error(`Firebase error (${e.code || 'unknown'}): ${e.message}`);
+    }
+
+    // 2. Cek seluruh dokumen di koleksi /databse
+    try {
+      const userSnap = await getDocs(collection(db, 'databse'));
+      let found = null;
+      userSnap.forEach(docSnap => {
+        if (!found) {
+          found = matchData(docSnap.data(), docSnap.id);
+        }
+      });
+      if (found) return found;
+    } catch (e) {
+      console.error('Gagal membaca koleksi /databse:', e.code, e.message);
+    }
+
+    // 3. Fallback: cek path standar /artifacts/{appId}/public/data/allowed_users
+    try {
+      const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'allowed_users');
+      const snap = await getDocs(colRef);
+      let found = null;
+      snap.forEach(docSnap => {
+        if (!found) {
+          found = matchData(docSnap.data(), docSnap.id);
+        }
+      });
+      return found;
+    } catch (e) {
+      return null;
+    }
+  };
+
+  // Fungsi bantuan untuk menambah/mengelola email terdaftar secara otomatis dari aplikasi
+  window.addAllowedEmail = async function(email, name = '') {
+    const normalized = email.trim().toLowerCase();
+    await window.firebaseReady;
+    await setDoc(doc(db, 'databse', normalized), {
+      email: normalized,
+      name: name.trim() || normalized.split('@')[0],
+      active: true,
+      createdAt: new Date().toISOString()
+    });
+    return true;
+  };
+
+  window.getAllowedEmails = async function() {
+    await window.firebaseReady;
+    const snap = await getDocs(collection(db, 'databse'));
+    const list = [];
+    snap.forEach(docSnap => list.push({ id: docSnap.id, ...docSnap.data() }));
+    return list;
+  };
+
+  window.removeAllowedEmail = async function(email) {
+    const normalized = email.trim().toLowerCase();
+    await window.firebaseReady;
+    await deleteDoc(doc(db, 'databse', normalized));
+    return true;
+  };
+</script>
+
 <script>
 /* =====================================================================
    STATE & STORAGE (localStorage)
@@ -268,15 +436,15 @@ let practiceSession = null;
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return structuredClone(defaultState);
+    if (!raw) return JSON.parse(JSON.stringify(defaultState));
     const parsed = JSON.parse(raw);
     return {
-      ...structuredClone(defaultState),
+      ...JSON.parse(JSON.stringify(defaultState)),
       ...parsed,
-      stats: { ...structuredClone(defaultState.stats), ...(parsed.stats || {}) }
+      stats: { ...JSON.parse(JSON.stringify(defaultState.stats)), ...(parsed.stats || {}) }
     };
   } catch (e) {
-    return structuredClone(defaultState);
+    return JSON.parse(JSON.stringify(defaultState));
   }
 }
 
@@ -1814,30 +1982,55 @@ function togglePlanDay(i) {
   renderCurrentTab();
 }
 
-/* =====================================================================
-   AUTH & INITIALIZATION
-===================================================================== */
 function updateAuthUI() {
-  const loggedIn = !!state.user?.email;
-  document.getElementById('login-screen').classList.toggle('hidden', loggedIn);
-  document.getElementById('app-shell').classList.toggle('hidden', !loggedIn);
-  if (loggedIn) {
+  const loginScreen = document.getElementById('login-screen');
+  const appShell = document.getElementById('app-shell');
+  if (state.user && state.user.email) {
+    loginScreen.classList.add('hidden');
+    appShell.classList.remove('hidden');
     document.getElementById('sidebar-name').textContent = state.user.name || 'Siswa Hebat';
     document.getElementById('sidebar-email').textContent = state.user.email;
-    switchTab(currentTab);
+    switchTab(currentTab || 'dashboard');
+  } else {
+    loginScreen.classList.remove('hidden');
+    appShell.classList.add('hidden');
   }
 }
 
-document.getElementById('login-form').addEventListener('submit', e => {
+document.getElementById('login-form').addEventListener('submit', async e => {
   e.preventDefault();
-  const email = document.getElementById('login-email').value.trim();
-  const name = document.getElementById('login-name').value.trim() || email.split('@')[0];
+  const submitBtn = e.target.querySelector('button[type="submit"]');
+  const email = document.getElementById('login-email').value.trim().toLowerCase();
+  const inputName = document.getElementById('login-name').value.trim();
   if (!email) return;
-  state.user = { email, name };
-  updateStreak();
-  saveState();
-  updateAuthUI();
-  showToast(`Selamat datang, ${name}!`, 'success');
+
+  const originalText = submitBtn.textContent;
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Memeriksa akses...';
+
+  try {
+    if (typeof window.verifyAllowedEmail !== 'function') {
+      showToast('Koneksi Firebase masih memuat, coba klik lagi dalam 2 detik.', 'error');
+      return;
+    }
+    const allowed = await window.verifyAllowedEmail(email);
+    if (!allowed) {
+      showToast('Maaf, email ini belum terdaftar atau akses dinonaktifkan.', 'error');
+      return;
+    }
+    const name = inputName || allowed.name || email.split('@')[0];
+    state.user = { email, name };
+    updateStreak();
+    saveState();
+    updateAuthUI();
+    showToast(`Selamat datang, ${name}!`, 'success');
+  } catch (err) {
+    console.warn('Login check warning:', err);
+    showToast((err && err.message) ? err.message : 'Gagal memeriksa akses ke Firebase.', 'error');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalText;
+  }
 });
 
 function handleLogout() {
